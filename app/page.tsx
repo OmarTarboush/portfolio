@@ -4,10 +4,13 @@ import Image from "next/image";
 import {
   Download,
   Languages,
+  Mail,
+  Menu,
   MessageCircle,
   Moon,
   Play,
   Sun,
+  X,
 } from "lucide-react";
 import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
 import { useEffect, useMemo, useState } from "react";
@@ -41,24 +44,28 @@ const copy = {
     langLabel: "AR",
     themeLabel: { dark: "Light", light: "Dark" },
     heroKicker: "Production Flutter portfolio",
-    heroTitle: "Flutter apps with real store presence, secure systems, and polished mobile flows.",
+    heroTitle: "Secure Flutter apps, shipped to iOS and Android.",
     heroText:
-      "I build and maintain production Flutter applications across communication, task management, food, beauty, maps, Firebase systems, APIs, and secure mobile workflows.",
+      "4+ years building production mobile products for the App Store and Google Play with Firebase, APIs, secure access, and automated testing.",
     viewWork: "View apps",
     contact: "Contact",
     downloadCv: "Download CV",
     selectedWork: "Selected applications",
     selectedWorkTitle: "Production apps and web work with screens people can inspect.",
     selectedWorkText:
-      "Every project keeps the product story, store links, and screenshots close together so recruiters and clients can judge the work quickly.",
+      "Three featured builds show the product context, my contribution, and the screens recruiters and clients can review quickly.",
+    moreApps: "More applications",
+    moreAppsText: "Additional shipped products with store links and the core systems I owned.",
+    contribution: "What I delivered",
+    proof: ["4+ years", "12+ apps", "iOS + Android", "3 markets"],
     openImage: "Open image",
     playStore: "Play Store",
     appStore: "App Store",
     website: "Visit Website",
     roleSection: "Role coverage",
-    roleTitle: "More than UI work: delivery, systems, security, APIs, Patrol testing, and coordination.",
+    roleTitle: "Production Flutter work across delivery, systems, security, APIs, and testing.",
     roleText:
-      "The work spans Flutter architecture, Firebase, REST/GraphQL, maps, deep links, notifications, secure access, Patrol automation tests, legacy codebases, and release-ready delivery.",
+      "I work across architecture, Firebase, REST/GraphQL, maps, deep links, notifications, secure access, Patrol tests, and release delivery.",
     experience: "Experience",
     experienceTitle: "Production roles across UAE, Saudi Arabia, and Syria.",
     skills: "Technical system",
@@ -66,14 +73,16 @@ const copy = {
     contactSection: "Contact",
     contactTitle: "For Flutter roles, production support, and mobile product delivery.",
     contactText:
-      "Reach me directly on WhatsApp or open Gmail with my email already filled in.",
+      "Reach me directly by email or WhatsApp. I am available for Flutter roles, production support, and mobile delivery.",
     whatsapp: "Contact WhatsApp",
-    gmail: "Contact Gmail",
+    gmail: "Email me",
     portfolio: "Portfolio",
     location: "Location",
     education: "Education",
     languages: "Languages",
     close: "Close",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
     livePanel: "Live app wall",
   },
   ar: {
@@ -87,24 +96,28 @@ const copy = {
     langLabel: "EN",
     themeLabel: { dark: "فاتح", light: "داكن" },
     heroKicker: "بورتفوليو Flutter إنتاجي",
-    heroTitle: "تطبيقات Flutter بروابط متجر حقيقية وأنظمة آمنة وتجربة موبايل مصقولة.",
+    heroTitle: "تطبيقات Flutter آمنة تصل إلى iOS وAndroid.",
     heroText:
-      "أبني وأدعم تطبيقات Flutter إنتاجية في التواصل، إدارة المهام، الطعام، التجميل، الخرائط، Firebase، واجهات API، وتدفقات الموبايل الآمنة.",
+      "خبرة أكثر من 4 سنوات في منتجات موبايل إنتاجية للمتجرين مع Firebase وواجهات API والوصول الآمن والاختبارات الآلية.",
     viewWork: "عرض التطبيقات",
     contact: "تواصل",
     downloadCv: "تحميل السيرة",
     selectedWork: "التطبيقات المختارة",
     selectedWorkTitle: "تطبيقات وأعمال ويب منشورة يمكن فحص شاشاتها.",
     selectedWorkText:
-      "كل مشروع يجمع قصة المنتج وروابط المتاجر والصور في مكان واحد حتى يتم تقييم العمل بسرعة.",
+      "ثلاثة مشاريع مختارة توضح سياق المنتج ومساهمتي والشاشات التي يمكن تقييمها بسرعة.",
+    moreApps: "تطبيقات إضافية",
+    moreAppsText: "منتجات منشورة إضافية مع روابط المتاجر والأنظمة الأساسية التي عملت عليها.",
+    contribution: "ما تم تسليمه",
+    proof: ["+4 سنوات", "+12 تطبيقاً", "iOS + Android", "3 أسواق"],
     openImage: "فتح الصورة",
     playStore: "Play Store",
     appStore: "App Store",
     website: "زيارة الموقع",
     roleSection: "تغطية الأدوار",
-    roleTitle: "أكثر من واجهات: تسليم، أنظمة، حماية، APIs، اختبارات Patrol، وتنسيق.",
+    roleTitle: "عمل Flutter إنتاجي في التسليم والأنظمة والحماية وواجهات API والاختبارات.",
     roleText:
-      "العمل يغطي Flutter architecture وFirebase وREST/GraphQL والخرائط والروابط العميقة والتنبيهات والوصول الآمن واختبارات Patrol الآلية والكود القديم والتسليم الجاهز للإطلاق.",
+      "أعمل على المعمارية وFirebase وREST/GraphQL والخرائط والروابط العميقة والتنبيهات والوصول الآمن واختبارات Patrol والتسليم.",
     experience: "الخبرة",
     experienceTitle: "أدوار إنتاجية ضمن الإمارات والسعودية وسوريا.",
     skills: "النظام التقني",
@@ -112,22 +125,24 @@ const copy = {
     contactSection: "التواصل",
     contactTitle: "لأدوار Flutter ودعم الإنتاج وتسليم منتجات الموبايل.",
     contactText:
-      "تواصل معي مباشرة عبر WhatsApp أو افتح Gmail والبريد جاهز للإرسال.",
+      "تواصل معي مباشرة عبر البريد الإلكتروني أو WhatsApp لأدوار Flutter ودعم الإنتاج وتسليم منتجات الموبايل.",
     whatsapp: "Contact WhatsApp",
-    gmail: "Contact Gmail",
+    gmail: "Email me",
     portfolio: "Portfolio",
     location: "الموقع",
     education: "التعليم",
     languages: "اللغات",
     close: "إغلاق",
+    openMenu: "فتح القائمة",
+    closeMenu: "إغلاق القائمة",
     livePanel: "جدار التطبيقات",
   },
 } as const;
 
 const whatsappHref = "https://wa.me/963941717409";
-const gmailHref =
-  "https://mail.google.com/mail/?view=cm&fs=1&to=omartarboush191@gmail.com";
+const gmailHref = `mailto:${profile.email}`;
 const siteBasePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const featuredProjectNames = new Set(["H1 SMS", "Mapy", "Ghassan Ahmad"]);
 
 function publicAsset(src: string) {
   return src.startsWith("/") ? `${siteBasePath}${src}` : src;
@@ -137,11 +152,23 @@ export default function HomePage() {
   const [locale, setLocale] = useState<Locale>("en");
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [activeImage, setActiveImage] = useState<ActiveImage | null>(null);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const text = copy[locale];
   const dir = locale === "ar" ? "rtl" : "ltr";
   const { scrollYProgress } = useScroll();
   const progressScale = useTransform(scrollYProgress, [0, 1], [0, 1]);
-  const backgroundProjects = useMemo(() => projects.slice(0, 6), []);
+  const featuredProjects = useMemo(
+    () => projects.filter((project) => featuredProjectNames.has(project.name)),
+    [],
+  );
+  const moreProjects = useMemo(
+    () =>
+      projects.filter(
+        (project) => !project.hidden && !featuredProjectNames.has(project.name),
+      ),
+    [],
+  );
+  const backgroundProjects = useMemo(() => projects.slice(0, 4), []);
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -213,9 +240,19 @@ export default function HomePage() {
               <Languages size={18} />
               <span>{text.langLabel}</span>
             </button>
+            <button
+              type="button"
+              className="nav-icon-button nav-mobile-menu"
+              onClick={() => setMobileNavOpen((open) => !open)}
+              aria-expanded={mobileNavOpen}
+              aria-label={mobileNavOpen ? text.closeMenu : text.openMenu}
+            >
+              {mobileNavOpen ? <X size={18} /> : <Menu size={18} />}
+              <span className="hidden sm:inline">{mobileNavOpen ? text.closeMenu : text.openMenu}</span>
+            </button>
             <a
-              href={`${siteBasePath}/Omar_Tarboush_CV.docx`}
-              className="button-accent min-h-11"
+              href={`${siteBasePath}/Omar_Tarboush_CV.pdf`}
+              className="button-accent min-h-11 shrink-0 px-3 sm:px-4"
             >
               <Download size={18} />
               <span className="hidden sm:inline">{text.downloadCv}</span>
@@ -223,6 +260,29 @@ export default function HomePage() {
             </a>
           </div>
         </nav>
+        <AnimatePresence>
+          {mobileNavOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              className="mx-auto mt-2 max-w-[1440px] rounded-3xl border border-border bg-background/95 p-2 shadow-2xl backdrop-blur-2xl lg:hidden"
+            >
+              <div className="grid gap-1">
+                {text.nav.map(([href, label]) => (
+                  <a
+                    key={href}
+                    href={href}
+                    onClick={() => setMobileNavOpen(false)}
+                    className="rounded-2xl px-4 py-3 text-sm font-black text-muted transition hover:bg-surface hover:text-foreground"
+                  >
+                    {label}
+                  </a>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </header>
 
       <main id="home" dir={dir}>
@@ -230,10 +290,10 @@ export default function HomePage() {
           <div className="absolute inset-0 -z-20 hero-field" />
           <HeroBackground projects={backgroundProjects} locale={locale} />
           <div className="mx-auto grid min-h-[calc(100dvh-6rem)] max-w-[1440px] items-center gap-12 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
-            <div className="relative z-10">
+            <div className="relative z-10 min-w-0">
               <Reveal delay={0.08}>
                 <h1
-                  className={`max-w-5xl text-4xl font-black sm:text-5xl md:text-6xl xl:text-7xl ${
+                  className={`w-full max-w-5xl text-4xl font-black sm:text-5xl md:text-6xl xl:text-7xl ${
                     locale === "ar" ? "leading-[1.22]" : "leading-[0.98]"
                   }`}
                 >
@@ -241,7 +301,7 @@ export default function HomePage() {
                 </h1>
               </Reveal>
               <Reveal delay={0.14}>
-                <p className="mt-7 max-w-2xl text-lg leading-8 text-muted md:text-xl md:leading-9">
+                <p className="mt-7 w-full max-w-2xl text-lg leading-8 text-muted md:text-xl md:leading-9">
                   {text.heroText}
                 </p>
               </Reveal>
@@ -266,30 +326,49 @@ export default function HomePage() {
         <section id="projects" className="scroll-mt-28 border-b border-border">
           <div className="mx-auto max-w-[1440px] px-4 py-20 sm:px-6 md:py-28 lg:px-8">
             <Reveal>
-              <div className="grid gap-6 md:grid-cols-[minmax(0,0.92fr)_minmax(280px,0.48fr)] md:items-end">
-                <div>
-                  <h2 className="max-w-5xl text-4xl font-black leading-tight md:text-6xl">
-                    {text.selectedWorkTitle}
-                  </h2>
-                </div>
-                <p className="max-w-md text-base leading-8 text-muted">
-                  {text.selectedWorkText}
-                </p>
-              </div>
+              <h2 className="max-w-5xl text-4xl font-black leading-tight md:text-6xl">
+                {text.selectedWorkTitle}
+              </h2>
+              <p className="mt-5 max-w-2xl text-base leading-8 text-muted">
+                {text.selectedWorkText}
+              </p>
             </Reveal>
 
+            <div className="mt-10 grid grid-cols-2 gap-3 border-y border-border py-5 sm:grid-cols-4">
+              {text.proof.map((item) => (
+                <p key={item} className="text-sm font-black text-foreground/78">
+                  {item}
+                </p>
+              ))}
+            </div>
+
             <div className="mt-12 grid gap-8">
-              {projects
-                .filter((project) => !project.hidden)
-                .map((project) => (
-                  <ProjectCard
-                    key={project.name}
-                    project={project}
-                    locale={locale}
-                    text={text}
-                    onOpenImage={setActiveImage}
-                  />
-                ))}
+              {featuredProjects.map((project) => (
+                <ProjectCard
+                  key={project.name}
+                  project={project}
+                  locale={locale}
+                  text={text}
+                  onOpenImage={setActiveImage}
+                />
+              ))}
+              {moreProjects.length > 0 && (
+                <Reveal className="pt-8">
+                  <h3 className="text-3xl font-black md:text-4xl">{text.moreApps}</h3>
+                  <p className="mt-3 max-w-2xl text-base leading-8 text-muted">
+                    {text.moreAppsText}
+                  </p>
+                </Reveal>
+              )}
+              {moreProjects.map((project) => (
+                <ProjectCard
+                  key={project.name}
+                  project={project}
+                  locale={locale}
+                  text={text}
+                  onOpenImage={setActiveImage}
+                />
+              ))}
             </div>
           </div>
         </section>
@@ -297,12 +376,10 @@ export default function HomePage() {
         <section id="roles" className="scroll-mt-28 border-b border-border bg-surface/74">
           <div className="mx-auto max-w-[1440px] px-4 py-20 sm:px-6 md:py-28 lg:px-8">
             <Reveal>
-              <div className="grid gap-6 lg:grid-cols-[0.8fr_0.55fr] lg:items-end">
-                <h2 className="max-w-4xl text-4xl font-black leading-tight md:text-6xl">
-                  {text.roleTitle}
-                </h2>
-                <p className="text-base leading-8 text-muted">{text.roleText}</p>
-              </div>
+              <h2 className="max-w-4xl text-4xl font-black leading-tight md:text-6xl">
+                {text.roleTitle}
+              </h2>
+              <p className="mt-5 max-w-2xl text-base leading-8 text-muted">{text.roleText}</p>
             </Reveal>
             <Stagger className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
               {roles.map((role) => (
@@ -359,7 +436,7 @@ export default function HomePage() {
                 {text.skillsTitle}
               </h2>
             </Reveal>
-            <Stagger className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            <Stagger className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
               {skillGroups.map((group) => (
                 <StaggerItem key={group.title.en}>
                   <article className="h-full rounded-3xl border border-border bg-background/88 p-6">
@@ -417,12 +494,31 @@ export default function HomePage() {
                 <ContactRow label={text.location} value={profile.location[locale]} />
                 <ContactRow label={text.education} value={profile.education[locale]} />
                 <ContactRow label={text.languages} value={profile.languages[locale]} />
+                <ContactRow label="Email" value={profile.email} href={gmailHref} />
                 <ContactRow label="LinkedIn" value={profile.linkedin} href={profile.linkedinUrl} />
               </dl>
             </Reveal>
           </div>
         </section>
       </main>
+
+      <footer className="border-t border-border bg-surface/55">
+        <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-4 py-8 text-sm font-semibold text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+          <p className="font-black text-foreground">{profile.name}</p>
+          <div className="flex flex-wrap items-center gap-4">
+            <a className="inline-flex items-center gap-2 transition hover:text-accent" href={gmailHref}>
+              <Mail size={16} />
+              {profile.email}
+            </a>
+            <a className="transition hover:text-accent" href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer">
+              LinkedIn
+            </a>
+            <a className="transition hover:text-accent" href={`${siteBasePath}/Omar_Tarboush_CV.pdf`}>
+              {text.downloadCv}
+            </a>
+          </div>
+        </div>
+      </footer>
 
       <ImageLightbox
         activeImage={activeImage}
@@ -486,7 +582,7 @@ function HeroAppWall({
   text: (typeof copy)[Locale];
 }) {
   return (
-    <Reveal delay={0.16} y={36} className="relative z-10">
+    <Reveal delay={0.16} y={36} className="relative z-10 min-w-0">
       <motion.div
         className="relative overflow-hidden rounded-[36px] border border-border bg-surface/82 p-4 shadow-[0_44px_180px_-120px_rgba(0,0,0,0.85)] backdrop-blur-xl sm:p-6"
         whileHover={{ y: -4 }}
@@ -513,7 +609,7 @@ function HeroAppWall({
             {projects.slice(0, 4).map((project, index) => (
               <motion.div
                 key={project.name}
-                className="group relative min-h-[220px] overflow-hidden rounded-[28px] border border-border bg-background/80 p-4"
+                className={`group relative min-h-[220px] overflow-hidden rounded-[28px] border border-border bg-background/80 p-4 ${index > 1 ? "hidden sm:block" : ""}`}
                 initial={{ opacity: 0, y: 28 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
@@ -594,8 +690,13 @@ function ProjectCard({
               {project.description[locale]}
             </p>
 
-            <div className="mt-6 rounded-3xl border border-border bg-background/78 p-4 text-sm font-semibold leading-7 text-foreground/84">
-              {project.impact[locale]}
+            <div className="mt-6 rounded-3xl border border-border bg-background/78 p-4">
+              <p className="text-xs font-black uppercase tracking-[0.14em] text-accent">
+                {text.contribution}
+              </p>
+              <p className="mt-2 text-sm font-semibold leading-7 text-foreground/84">
+                {project.impact[locale]}
+              </p>
             </div>
 
             <div className="mt-8 flex flex-wrap gap-3">
