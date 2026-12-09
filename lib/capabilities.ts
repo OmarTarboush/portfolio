@@ -67,7 +67,7 @@ export const integrations: { id: string; icon: IntegrationIcon; name: T; apps: s
   { id: "mcp", icon: "bot", name: { en: "MCP with OAuth 2.1 for Claude and ChatGPT", ar: "MCP مع OAuth 2.1 لـ Claude وChatGPT" }, apps: ["Zakio"] },
   { id: "offline", icon: "database", name: { en: "Offline database and sync", ar: "قاعدة بيانات دون اتصال ومزامنة" }, apps: ["Jeebtak"] },
   { id: "pin", icon: "pin", name: { en: "App lock with PIN and biometrics", ar: "قفل التطبيق برمز PIN والبصمة" }, apps: ["Jeebtak", "H1 SMS", "H1 Mail"] },
-  { id: "security", icon: "lock", name: { en: "Encrypted data on the device", ar: "تشفير البيانات على الجهاز" }, apps: ["Jeebtak", "H1 SMS", "H1 Mail"] },
+  { id: "security", icon: "lock", name: { en: "Encrypted data on the device", ar: "تشفير البيانات على الجهاز" }, apps: ["Jeebtak", "Aklat24", "Returnly Hotel", "MedMeets", "Wonder Beauties", "Mapy", "H1 SMS", "H1 Mail", "H1 Assignment"] },
   { id: "otp", icon: "key", name: { en: "OTP sign-in", ar: "تسجيل الدخول برمز OTP" }, apps: ["Aklat24", "Returnly Hotel", "MedMeets", "Jeebtak", "Zakio", "Wonder Beauties", "Mapy", "H1 SMS", "H1 Mail", "H1 Assignment"] },
   { id: "google", icon: "key", name: { en: "Google sign-in and two-step verification", ar: "الدخول بحساب Google والتحقق بخطوتين" }, apps: ["Jeebtak", "Zakio"] },
   { id: "qr", icon: "qr", name: { en: "QR codes and scanning", ar: "رموز QR والمسح" }, apps: ["MedMeets", "Jeebtak", "Farahna"] },
