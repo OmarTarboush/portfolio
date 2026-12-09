@@ -25,7 +25,7 @@ function withoutPrefix(project: PortfolioProject): PortfolioProject {
 
 export default function HomePage() {
   const [locale, setLocale] = useState<Locale>("en");
-  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [theme, setTheme] = useState<"light" | "dark">("dark");
   const [wipe, setWipe] = useState(0);
   const [wipeTo, setWipeTo] = useState<Locale>("ar");
   const [menuOpen, setMenuOpen] = useState(false);

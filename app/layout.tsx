@@ -41,7 +41,15 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" dir="ltr" suppressHydrationWarning className={`light ${readex.variable} antialiased`}>
+    <html lang="en" dir="ltr" suppressHydrationWarning className={`dark ${readex.variable} antialiased`}>
+      <head>
+        {/* Apply a saved light theme before first paint; dark is the default. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("theme")==="light"){var e=document.documentElement;e.classList.remove("dark");e.classList.add("light")}}catch(e){}`,
+          }}
+        />
+      </head>
       <body className="min-h-dvh">
         <script
           type="application/ld+json"
