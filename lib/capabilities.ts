@@ -45,7 +45,7 @@ export const multiRoleApps: { app: string; roles: { name: T; does: T }[] }[] = [
 export type IntegrationIcon =
   | "map" | "video" | "screen" | "flame" | "bell" | "whatsapp" | "meta" | "bot" | "database" | "lock"
   | "key" | "qr" | "sheet" | "braces" | "radio" | "mail" | "link" | "test" | "send" | "sparkles"
-  | "chat" | "pin" | "cart" | "calendar" | "pdf";
+  | "chat" | "pin" | "cart" | "calendar" | "pdf" | "lang";
 
 /**
  * Third-party services and platform features.
@@ -79,5 +79,6 @@ export const integrations: { id: string; icon: IntegrationIcon; name: T; apps: s
   { id: "links", icon: "link", name: { en: "Deep links: share products and profiles in and out of the app", ar: "روابط عميقة: مشاركة المنتجات والحسابات داخل التطبيق وخارجه" }, apps: ["Aklat24", "Jeebtak"] },
   { id: "store", icon: "cart", name: { en: "Shopping: cart and orders", ar: "التسوق: السلة والطلبات" }, apps: ["Aklat24", "Wonder Beauties"] },
   { id: "booking", icon: "calendar", name: { en: "Booking and scheduling: consultations, meetings", ar: "الحجز والمواعيد: استشارات واجتماعات" }, apps: ["MedMeets", "Wonder Beauties", "H1 Assignment"] },
+  { id: "i18n", icon: "lang", name: { en: "Arabic and English, right-to-left and left-to-right", ar: "العربية والإنكليزية، من اليمين ومن اليسار" }, apps: ["Aklat24", "Returnly Hotel", "MedMeets", "Jeebtak", "Zakio", "Farahna", "Wonder Beauties", "Mapy", "H1 SMS", "H1 Mail", "H1 Assignment"] },
   { id: "tests", icon: "test", name: { en: "App test automation: Patrol and integration tests", ar: "أتمتة اختبار التطبيقات: Patrol واختبارات التكامل" }, apps: ["Aklat24", "Jeebtak", "Returnly Hotel", "MedMeets"] },
 ];
