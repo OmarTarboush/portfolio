@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import {
-  Bell, Bot, Braces, Bug, Database, FileSpreadsheet, Flame, FlaskConical, KeyRound, Link2, Lock, Mail,
-  MapPin, MessageCircle, QrCode, Radio, ScreenShare, Server, Share2, Video, type LucideIcon,
+  Bell, Bot, Braces, Database, FileSpreadsheet, Flame, FlaskConical, KeyRound, Link2, Lock, Mail,
+  MapPin, MessageCircle, QrCode, Radio, ScreenShare, Send, Share2, Sparkles, Video, type LucideIcon,
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useMemo, useState } from "react";
@@ -15,7 +15,7 @@ import type { SiteCopy } from "@/lib/site-copy";
 const icons: Record<IntegrationIcon, LucideIcon> = {
   map: MapPin, video: Video, screen: ScreenShare, flame: Flame, bell: Bell, whatsapp: MessageCircle,
   meta: Share2, bot: Bot, database: Database, lock: Lock, key: KeyRound, qr: QrCode, sheet: FileSpreadsheet,
-  braces: Braces, radio: Radio, mail: Mail, link: Link2, bug: Bug, test: FlaskConical, server: Server,
+  braces: Braces, radio: Radio, mail: Mail, link: Link2, test: FlaskConical, send: Send, sparkles: Sparkles,
 };
 
 const iconOf = (name: string) => projects.find((p) => p.name === name)?.icon ?? "";

@@ -354,8 +354,8 @@ export const projects: PortfolioProject[] = [
       ar: "إدارة التواصل الاجتماعي للوكالات والشركات: نشر وجدولة وصندوق وارد مشترك للتعليقات والرسائل وردود تلقائية بالكلمات المفتاحية وموافقات وحملات واتساب عبر فيسبوك وإنستغرام وواتساب وتلغرام ويوتيوب.",
     },
     impact: {
-      en: "Built with a partner: the bilingual web app and ASP.NET Core API, including an MCP connector with OAuth 2.1 that lets users work in Zakio from Claude or ChatGPT.",
-      ar: "بنيته مع شريك: تطبيق الويب ثنائي اللغة وخادم ASP.NET Core، بما فيه موصل MCP مع OAuth 2.1 يتيح للمستخدمين العمل داخل Zakio من Claude أو ChatGPT.",
+      en: "Built with a partner: the bilingual web app and ASP.NET Core API, including an MCP connector with OAuth 2.1 that lets users work in Zakio from Claude or ChatGPT, and an in-app AI assistant that switches to a backup model when one fails.",
+      ar: "بنيته مع شريك: تطبيق الويب ثنائي اللغة وخادم ASP.NET Core، بما فيه موصل MCP مع OAuth 2.1 يتيح للمستخدمين العمل داخل Zakio من Claude أو ChatGPT، ومساعد ذكاء اصطناعي داخل التطبيق ينتقل لنموذج بديل عند تعطّل أحدها.",
     },
     stack: ["Next.js", "ASP.NET Core", "Meta APIs", "MCP"],
     icon: "/uploads/projects/zakio-icon.png",

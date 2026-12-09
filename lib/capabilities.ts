@@ -44,7 +44,7 @@ export const multiRoleApps: { app: string; roles: { name: T; does: T }[] }[] = [
 
 export type IntegrationIcon =
   | "map" | "video" | "screen" | "flame" | "bell" | "whatsapp" | "meta" | "bot" | "database" | "lock"
-  | "key" | "qr" | "sheet" | "braces" | "radio" | "mail" | "link" | "bug" | "test" | "server";
+  | "key" | "qr" | "sheet" | "braces" | "radio" | "mail" | "link" | "test" | "send" | "sparkles";
 
 /** Third-party services and platform features. Sources: portfolio.ts stacks and each app's pubspec.yaml. */
 export const integrations: { id: string; icon: IntegrationIcon; name: T; apps: string[] }[] = [
@@ -52,20 +52,20 @@ export const integrations: { id: string; icon: IntegrationIcon; name: T; apps: s
   { id: "zoom", icon: "video", name: { en: "Zoom Video SDK", ar: "Zoom Video SDK" }, apps: ["MedMeets"] },
   { id: "webrtc", icon: "screen", name: { en: "WebRTC calls and screen sharing", ar: "مكالمات WebRTC ومشاركة الشاشة" }, apps: ["MedMeets"] },
   { id: "firebase", icon: "flame", name: { en: "Firebase Auth, Firestore, Analytics", ar: "Firebase: الدخول وFirestore والتحليلات" }, apps: ["H1 SMS", "H1 Mail", "H1 Assignment", "Mapy", "Wonder Beauties", "Aklat24"] },
-  { id: "push", icon: "bell", name: { en: "Push notifications", ar: "الإشعارات" }, apps: ["MedMeets", "Aklat24", "Returnly Hotel", "Jeebtak", "H1 Mail"] },
+  { id: "push", icon: "bell", name: { en: "Push notifications", ar: "الإشعارات" }, apps: ["MedMeets", "Aklat24", "Returnly Hotel", "Jeebtak", "H1 Mail", "Zakio"] },
   { id: "whatsapp", icon: "whatsapp", name: { en: "WhatsApp Cloud API", ar: "WhatsApp Cloud API" }, apps: ["Farahna", "Zakio"] },
   { id: "meta", icon: "meta", name: { en: "Meta APIs: Facebook, Instagram", ar: "واجهات Meta: فيسبوك وإنستغرام" }, apps: ["Zakio"] },
+  { id: "social", icon: "send", name: { en: "Telegram and YouTube APIs", ar: "واجهات Telegram وYouTube" }, apps: ["Zakio"] },
+  { id: "ai", icon: "sparkles", name: { en: "AI assistant with automatic model fallback", ar: "مساعد ذكاء اصطناعي ينتقل تلقائياً لنموذج بديل" }, apps: ["Zakio"] },
   { id: "mcp", icon: "bot", name: { en: "MCP with OAuth 2.1 for Claude and ChatGPT", ar: "MCP مع OAuth 2.1 لـ Claude وChatGPT" }, apps: ["Zakio"] },
   { id: "offline", icon: "database", name: { en: "Offline database and sync", ar: "قاعدة بيانات دون اتصال ومزامنة" }, apps: ["Jeebtak"] },
   { id: "security", icon: "lock", name: { en: "Encryption, PIN and biometric lock", ar: "التشفير وقفل PIN والبصمة" }, apps: ["H1 SMS", "H1 Mail", "Jeebtak"] },
-  { id: "auth", icon: "key", name: { en: "OTP and Google sign-in", ar: "الدخول برمز OTP وحساب Google" }, apps: ["Returnly Hotel", "Jeebtak"] },
+  { id: "auth", icon: "key", name: { en: "OTP, Google sign-in and two-step verification", ar: "الدخول برمز OTP وحساب Google والتحقق بخطوتين" }, apps: ["Returnly Hotel", "Jeebtak", "Zakio"] },
   { id: "qr", icon: "qr", name: { en: "QR codes and scanning", ar: "رموز QR والمسح" }, apps: ["MedMeets", "Jeebtak"] },
   { id: "reports", icon: "sheet", name: { en: "Receipt scanning, PDF and Excel", ar: "مسح الإيصالات وتقارير PDF وExcel" }, apps: ["Jeebtak"] },
   { id: "api", icon: "braces", name: { en: "GraphQL and REST APIs", ar: "واجهات GraphQL وREST" }, apps: ["Mapy", "Aklat24", "Returnly Hotel"] },
-  { id: "realtime", icon: "radio", name: { en: "Real-time updates", ar: "تحديثات لحظية" }, apps: ["H1 Assignment", "MedMeets"] },
+  { id: "realtime", icon: "radio", name: { en: "Real-time updates", ar: "تحديثات لحظية" }, apps: ["H1 Assignment", "MedMeets", "Zakio"] },
   { id: "imap", icon: "mail", name: { en: "Email over IMAP", ar: "البريد عبر IMAP" }, apps: ["H1 Mail"] },
   { id: "links", icon: "link", name: { en: "Deep links", ar: "الروابط العميقة" }, apps: ["Aklat24", "Jeebtak"] },
-  { id: "supabase", icon: "server", name: { en: "Supabase with row-level security", ar: "Supabase مع صلاحيات على مستوى الصف" }, apps: ["Farahna"] },
-  { id: "sentry", icon: "bug", name: { en: "Crash reports with Sentry", ar: "تقارير الأعطال عبر Sentry" }, apps: ["Jeebtak"] },
-  { id: "tests", icon: "test", name: { en: "Automated app tests", ar: "اختبارات آلية للتطبيق" }, apps: ["Aklat24", "Jeebtak"] },
+  { id: "tests", icon: "test", name: { en: "App test automation: Patrol and integration tests", ar: "أتمتة اختبار التطبيقات: Patrol واختبارات التكامل" }, apps: ["Aklat24", "Jeebtak"] },
 ];
