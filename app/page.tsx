@@ -7,6 +7,7 @@ import { AppStory } from "@/components/site/AppStory";
 import { Hero } from "@/components/site/Hero";
 import { Capabilities } from "@/components/site/Capabilities";
 import { SyncSimulator } from "@/components/site/SyncSimulator";
+import { DesktopNav } from "@/components/site/DesktopNav";
 import { MobileMenu } from "@/components/site/MobileMenu";
 import { Magnetic, TapCursor } from "@/components/site/ui";
 import { WorkList } from "@/components/site/WorkList";
@@ -135,17 +136,7 @@ export default function HomePage() {
           <a href="#main" className="text-base font-medium">
             {text.heroName}
           </a>
-          <div className="hidden items-center gap-1 lg:flex">
-            {text.nav.map(([href, label]) => (
-              <a
-                key={href}
-                href={href}
-                className="rounded-lg px-3 py-2 text-sm text-muted transition-colors hover:bg-ink/5 hover:text-ink"
-              >
-                {label}
-              </a>
-            ))}
-          </div>
+          <DesktopNav text={text} locale={locale} active={activeSection} workCount={work.length} />
           <div className="flex items-center gap-1">
             <button
               type="button"

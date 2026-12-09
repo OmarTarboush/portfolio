@@ -12,7 +12,7 @@ import type { SiteCopy } from "@/lib/site-copy";
 const icon = (name: string) => projects.find((p) => p.name === name)?.icon ?? "";
 
 /** Small, true previews of what each section holds. */
-function Preview({ href }: { href: string }) {
+export function Preview({ href }: { href: string }) {
   const [online, setOnline] = useState(false);
   useEffect(() => {
     if (href !== "#sync") return;
@@ -76,6 +76,26 @@ function Preview({ href }: { href: string }) {
   }
 }
 
+export function menuMeta(locale: Locale, workCount: number): Record<string, string> {
+  return locale === "ar"
+      ? {
+          "#apps": "Returnly وMedMeets وغيرها",
+          "#sync": "جرّب جيبتك دون إنترنت",
+          "#built": `${integrations.length} خدمة ربطتها`,
+          "#work": `${workCount} تطبيقات ومواقع`,
+          "#experience": "الإمارات والسعودية وسوريا",
+          "#contact": profile.email,
+        }
+      : {
+          "#apps": "Returnly, MedMeets and more",
+          "#sync": "Try the Jeebtak demo yourself",
+          "#built": `${integrations.length} services I've integrated`,
+          "#work": `${workCount} apps and sites`,
+          "#experience": "UAE, Saudi Arabia and Syria",
+          "#contact": profile.email,
+        };
+}
+
 export function MobileMenu({
   text,
   locale,
@@ -94,24 +114,7 @@ export function MobileMenu({
   const reduced = useReducedMotion();
   const rtl = locale === "ar";
   const origin = rtl ? "2.25rem 0px" : "calc(100% - 2.25rem) 0px";
-  const meta: Record<string, string> =
-    locale === "ar"
-      ? {
-          "#apps": "Returnly وMedMeets وغيرها",
-          "#sync": "جرّب جيبتك دون إنترنت",
-          "#built": `${integrations.length} خدمة ربطتها`,
-          "#work": `${workCount} تطبيقات ومواقع`,
-          "#experience": "الإمارات والسعودية وسوريا",
-          "#contact": profile.email,
-        }
-      : {
-          "#apps": "Returnly, MedMeets and more",
-          "#sync": "Try the Jeebtak demo yourself",
-          "#built": `${integrations.length} services I've integrated`,
-          "#work": `${workCount} apps and sites`,
-          "#experience": "UAE, Saudi Arabia and Syria",
-          "#contact": profile.email,
-        };
+  const meta = menuMeta(locale, workCount);
 
   return (
     <motion.div
