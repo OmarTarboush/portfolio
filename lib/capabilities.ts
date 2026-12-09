@@ -40,13 +40,6 @@ export const multiRoleApps: { app: string; roles: { name: T; does: T }[] }[] = [
       { name: { en: "Admins", ar: "الإدارة" }, does: { en: "Run templates and the platform", ar: "يديرون القوالب والمنصة" } },
     ],
   },
-  {
-    app: "Zakio",
-    roles: [
-      { name: { en: "Agency teams", ar: "فرق الوكالات" }, does: { en: "Schedule posts and answer the shared inbox", ar: "يجدولون المنشورات ويردّون من صندوق مشترك" } },
-      { name: { en: "Approvers", ar: "من يوافق" }, does: { en: "Approve posts before they go out", ar: "يوافقون على المنشور قبل نشره" } },
-    ],
-  },
 ];
 
 export type IntegrationIcon =
