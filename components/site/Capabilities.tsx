@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import {
-  Bell, Bot, Braces, CalendarDays, Database, Fingerprint, MessagesSquare, ShoppingBag, FileSpreadsheet, FileText, Flame, FlaskConical, KeyRound, Languages, Link2, Lock, Mail,
+  AlarmClock, AppWindow, Bell, Bot, Braces, Camera, ChartColumn, Heart, Moon, RefreshCw, Rocket, Star, TicketPercent, CalendarDays, Database, Fingerprint, MessagesSquare, ShoppingBag, FileSpreadsheet, FileText, Flame, FlaskConical, KeyRound, Languages, Link2, Lock, Mail,
   MapPin, MessageCircle, QrCode, Radio, ScreenShare, Send, Share2, Sparkles, Video, type LucideIcon,
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
@@ -17,6 +17,8 @@ const icons: Record<IntegrationIcon, LucideIcon> = {
   meta: Share2, bot: Bot, database: Database, lock: Lock, key: KeyRound, qr: QrCode, sheet: FileSpreadsheet,
   braces: Braces, radio: Radio, mail: Mail, link: Link2, test: FlaskConical, send: Send, sparkles: Sparkles,
   chat: MessagesSquare, pin: Fingerprint, cart: ShoppingBag, calendar: CalendarDays, pdf: FileText, lang: Languages,
+  coupon: TicketPercent, camera: Camera, star: Star, heart: Heart, moon: Moon, alarm: AlarmClock,
+  update: RefreshCw, chart: ChartColumn, widget: AppWindow, rocket: Rocket,
 };
 
 const iconOf = (name: string) => projects.find((p) => p.name === name)?.icon ?? "";

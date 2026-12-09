@@ -45,7 +45,8 @@ export const multiRoleApps: { app: string; roles: { name: T; does: T }[] }[] = [
 export type IntegrationIcon =
   | "map" | "video" | "screen" | "flame" | "bell" | "whatsapp" | "meta" | "bot" | "database" | "lock"
   | "key" | "qr" | "sheet" | "braces" | "radio" | "mail" | "link" | "test" | "send" | "sparkles"
-  | "chat" | "pin" | "cart" | "calendar" | "pdf" | "lang";
+  | "chat" | "pin" | "cart" | "calendar" | "pdf" | "lang"
+  | "coupon" | "camera" | "star" | "heart" | "moon" | "alarm" | "update" | "chart" | "widget" | "rocket";
 
 /**
  * Third-party services and platform features.
@@ -80,5 +81,15 @@ export const integrations: { id: string; icon: IntegrationIcon; name: T; apps: s
   { id: "store", icon: "cart", name: { en: "Shopping: cart and orders", ar: "التسوق: السلة والطلبات" }, apps: ["Aklat24", "Wonder Beauties"] },
   { id: "booking", icon: "calendar", name: { en: "Booking and scheduling: consultations, meetings", ar: "الحجز والمواعيد: استشارات واجتماعات" }, apps: ["MedMeets", "Wonder Beauties", "H1 Assignment"] },
   { id: "i18n", icon: "lang", name: { en: "Arabic and English, right-to-left and left-to-right", ar: "العربية والإنكليزية، من اليمين ومن اليسار" }, apps: ["Aklat24", "Returnly Hotel", "MedMeets", "Jeebtak", "Zakio", "Farahna", "Wonder Beauties", "Mapy", "H1 SMS", "H1 Mail", "H1 Assignment"] },
+  { id: "coupons", icon: "coupon", name: { en: "Coupons and discount codes", ar: "كوبونات وأكواد خصم" }, apps: ["Aklat24", "Wonder Beauties", "MedMeets"] },
+  { id: "camera", icon: "camera", name: { en: "Camera and photo upload with crop and compression", ar: "الكاميرا ورفع الصور مع القص والضغط" }, apps: ["Aklat24", "Returnly Hotel", "MedMeets", "Jeebtak", "Wonder Beauties", "Mapy"] },
+  { id: "reviews", icon: "star", name: { en: "Star ratings and reviews", ar: "تقييمات ومراجعات بالنجوم" }, apps: ["Aklat24"] },
+  { id: "social-feed", icon: "heart", name: { en: "Likes, comments and follows", ar: "إعجاب وتعليق ومتابعة" }, apps: ["Aklat24"] },
+  { id: "dark", icon: "moon", name: { en: "Dark mode", ar: "الوضع الليلي" }, apps: ["Returnly Hotel", "MedMeets", "Jeebtak", "Mapy", "H1 SMS", "H1 Mail", "H1 Assignment", "Zakio"] },
+  { id: "reminders", icon: "alarm", name: { en: "Scheduled reminders", ar: "تذكيرات مجدولة" }, apps: ["Jeebtak"] },
+  { id: "force-update", icon: "update", name: { en: "Forced update when a new version ships", ar: "تحديث إجباري عند صدور نسخة جديدة" }, apps: ["Aklat24", "Jeebtak", "MedMeets", "Returnly Hotel"] },
+  { id: "charts", icon: "chart", name: { en: "Charts and dashboards in the app", ar: "رسوم بيانية ولوحات أرقام داخل التطبيق" }, apps: ["Jeebtak", "Returnly Hotel"] },
+  { id: "widget", icon: "widget", name: { en: "Home screen widgets", ar: "ودجت على الشاشة الرئيسية" }, apps: ["MedMeets", "Returnly Hotel"] },
+  { id: "release", icon: "rocket", name: { en: "Published to the App Store and Google Play myself", ar: "نشرتها بنفسي على App Store وGoogle Play" }, apps: ["MedMeets", "Returnly Hotel", "Jeebtak"] },
   { id: "tests", icon: "test", name: { en: "App test automation: Patrol and integration tests", ar: "أتمتة اختبار التطبيقات: Patrol واختبارات التكامل" }, apps: ["Aklat24", "Jeebtak", "Returnly Hotel", "MedMeets"] },
 ];
