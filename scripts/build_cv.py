@@ -8,8 +8,8 @@ from docx.shared import Inches, Pt, RGBColor
 
 
 OUTPUT = "public/Omar_Tarboush_CV.docx"
-PORTFOLIO_URL = "https://omar.tarboush.c-hive.com/"
-PORTFOLIO_LABEL = "omar.tarboush.c-hive.com"
+PORTFOLIO_URL = "https://omartarboosh.c-hive.com/"
+PORTFOLIO_LABEL = "omartarboosh.c-hive.com"
 LINKEDIN_URL = "https://sy.linkedin.com/in/omar-tarboush"
 LINKEDIN_LABEL = "Omar Tarboush"
 

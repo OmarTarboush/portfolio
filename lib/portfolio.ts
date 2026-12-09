@@ -44,7 +44,7 @@ export const profile = {
   phone: "+963 941 717 409",
   linkedin: "Omar Tarboush",
   linkedinUrl: "https://sy.linkedin.com/in/omar-tarboush",
-  portfolio: "https://omar.tarboush.c-hive.com/",
+  portfolio: "https://omartarboosh.c-hive.com/",
   location: {
     en: "Damascus, Syria",
     ar: "دمشق، سوريا",
