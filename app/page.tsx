@@ -7,6 +7,7 @@ import { AppStory } from "@/components/site/AppStory";
 import { Hero } from "@/components/site/Hero";
 import { Capabilities } from "@/components/site/Capabilities";
 import { SyncSimulator } from "@/components/site/SyncSimulator";
+import { MobileMenu } from "@/components/site/MobileMenu";
 import { Magnetic, TapCursor } from "@/components/site/ui";
 import { WorkList } from "@/components/site/WorkList";
 import { asset } from "@/lib/asset";
@@ -25,6 +26,7 @@ export default function HomePage() {
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [wipe, setWipe] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
   const [scrolled, setScrolled] = useState(false);
   const [pastHero, setPastHero] = useState(false);
   const text = siteCopy[locale];
@@ -83,6 +85,24 @@ export default function HomePage() {
     };
   }, [menuOpen]);
 
+  // Which section is in view, for the menu's "you are here".
+  useEffect(() => {
+    const ids = ["apps", "sync", "built", "work", "personal", "experience", "contact"];
+    const nodes = ids.map((id) => document.getElementById(id)).filter((n): n is HTMLElement => Boolean(n));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const id = entry.target.id === "personal" ? "work" : entry.target.id;
+          setActiveSection(`#${id}`);
+        });
+      },
+      { rootMargin: "-35% 0px -60% 0px" },
+    );
+    nodes.forEach((node) => observer.observe(node));
+    return () => observer.disconnect();
+  }, []);
+
   const switchLanguage = () => {
     const next: Locale = locale === "en" ? "ar" : "en";
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -138,7 +158,7 @@ export default function HomePage() {
             <button type="button" className="icon-btn" onClick={switchLanguage} lang={locale === "en" ? "ar" : "en"}>
               {text.langLabel}
             </button>
-            <span className="max-sm:hidden">
+            <span className={menuOpen ? "hidden" : "max-sm:hidden"}>
               <Magnetic strength={0.2}>
                 <a className="btn btn-solid !min-h-10 !px-3 text-sm" href={asset("/Omar_Tarboush_CV.pdf")}>
                   <Download size={16} aria-hidden />
@@ -160,51 +180,14 @@ export default function HomePage() {
         </nav>
         <AnimatePresence>
           {menuOpen && (
-            <motion.div
-              id="mobile-menu"
-              dir={dir}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              className="fixed inset-x-0 bottom-0 top-16 flex flex-col overflow-y-auto bg-bench lg:hidden"
-            >
-              <nav className="wrap grid flex-1 content-start pt-4" aria-label={text.menu}>
-                {text.nav.map(([href, label], i) => (
-                  <motion.a
-                    key={href}
-                    href={href}
-                    onClick={() => setMenuOpen(false)}
-                    initial={{ opacity: 0, x: dir === "rtl" ? -16 : 16 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.04 * i, duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                    className="group flex items-center justify-between border-b border-line py-4 text-2xl font-medium"
-                  >
-                    {label}
-                    <span aria-hidden className="text-muted transition-transform duration-200 group-active:translate-x-1 rtl:-scale-x-100">
-                      →
-                    </span>
-                  </motion.a>
-                ))}
-              </nav>
-              <div
-                className="wrap grid grid-cols-2 gap-2 pt-6"
-                style={{ paddingBottom: "max(1.25rem, env(safe-area-inset-bottom))" }}
-              >
-                <a href={`mailto:${profile.email}`} className="btn btn-solid">
-                  <Mail size={17} aria-hidden />
-                  {text.email}
-                </a>
-                <a href={whatsapp} target="_blank" rel="noreferrer" className="btn btn-line">
-                  <MessageCircle size={17} aria-hidden />
-                  {text.whatsapp}
-                </a>
-                <a href={asset("/Omar_Tarboush_CV.pdf")} className="btn btn-line col-span-2">
-                  <Download size={17} aria-hidden />
-                  {text.cv}
-                </a>
-              </div>
-            </motion.div>
+            <MobileMenu
+              text={text}
+              locale={locale}
+              active={activeSection}
+              workCount={work.length}
+              whatsapp={whatsapp}
+              onClose={() => setMenuOpen(false)}
+            />
           )}
         </AnimatePresence>
       </header>
