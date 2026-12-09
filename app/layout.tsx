@@ -3,13 +3,13 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Omar Tarboush - Flutter Mobile & Web Developer",
+    default: "Omar Tarboush - Senior Flutter Developer",
     template: "%s - Omar Tarboush",
   },
   description:
-    "Flutter mobile and web developer and AI graduate with production apps across Firebase, GetX, Riverpod, REST, GraphQL, maps, and secure workflows.",
+    "Senior Flutter developer, AI graduate, and founder of Tarboush Tech, with production apps across Flutter, GetX, Riverpod, Firebase, offline sync, REST, GraphQL, NestJS, and Next.js.",
   openGraph: {
-    title: "Omar Tarboush - Flutter Mobile & Web Developer",
+    title: "Omar Tarboush - Senior Flutter Developer",
     description:
       "Production mobile apps, secure workflows, Firebase systems, and polished Flutter interfaces.",
   },

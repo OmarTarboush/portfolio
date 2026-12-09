@@ -33,8 +33,8 @@ export type SkillGroup = {
 export const profile = {
   name: "Omar Tarboush",
   title: {
-    en: "Flutter Mobile & Web Developer",
-    ar: "مطور تطبيقات Flutter وويب",
+    en: "Senior Flutter Developer",
+    ar: "مطور Flutter أول",
   },
   secondaryTitle: {
     en: "AI Graduate",
@@ -44,7 +44,7 @@ export const profile = {
   phone: "+963 941 717 409",
   linkedin: "Omar Tarboush",
   linkedinUrl: "https://sy.linkedin.com/in/omar-tarboush",
-  portfolio: "https://omartarboush.github.io/portfolio/",
+  portfolio: "https://omartarboosh.c-hive.com/",
   location: {
     en: "Damascus, Syria",
     ar: "دمشق، سوريا",
@@ -58,8 +58,8 @@ export const profile = {
     ar: "العربية لغة أم، والإنجليزية جيدة",
   },
   summary: {
-    en: "Flutter developer and AI graduate with 4+ years of production mobile app experience and 12+ applications across the UAE, Saudi Arabia, and Syria. Strong in Flutter, Firebase, GetX, Riverpod, BLoC, REST/GraphQL APIs, maps, deep linking, notifications, secure access, and Patrol automated app testing.",
-    ar: "مطور Flutter وخريج ذكاء اصطناعي بخبرة 4+ سنوات في تطبيقات الموبايل الإنتاجية وأكثر من 12 تطبيقاً ضمن الإمارات والسعودية وسوريا. أعمل على Flutter وFirebase وGetX وRiverpod وBLoC وREST/GraphQL والخرائط والتنبيهات والروابط العميقة والحماية واختبارات التطبيقات الآلية باستخدام Patrol.",
+    en: "Senior Flutter developer and AI graduate with 4+ years of production mobile experience and 12+ apps shipped across the UAE, Saudi Arabia, and Syria. Founder of Tarboush Tech, where I build and run my own products end to end. Strong in Flutter, GetX, Riverpod, BLoC, Dio, Firebase, offline-first sync, REST/GraphQL, WebRTC video calls, notifications, deep linking, secure access, and Patrol automated testing, with backend and web delivery in NestJS, ASP.NET Core, Supabase, and Next.js.",
+    ar: "مطور Flutter أول وخريج ذكاء اصطناعي بخبرة 4+ سنوات في تطبيقات الموبايل الإنتاجية وأكثر من 12 تطبيقاً منشوراً ضمن الإمارات والسعودية وسوريا. مؤسس Tarboush Tech حيث أبني منتجاتي الخاصة وأديرها من البداية للنهاية. أعمل على Flutter وGetX وRiverpod وBLoC وDio وFirebase والمزامنة دون اتصال وREST/GraphQL ومكالمات الفيديو WebRTC والتنبيهات والروابط العميقة والحماية واختبارات Patrol الآلية، مع تسليم الخلفية والويب باستخدام NestJS وASP.NET Core وSupabase وNext.js.",
   },
 };
 
@@ -107,6 +107,72 @@ export const roles = [
 ];
 
 export const projects: PortfolioProject[] = [
+  {
+    name: "Jeebtak",
+    role: {
+      en: "Shop Accounting App",
+      ar: "تطبيق محاسبة للمتاجر",
+    },
+    description: {
+      en: "Arabic-first shop accounting and money management app with multi-currency wallets shared across workspaces, cashbox, debts, recurring entries, reminders, receipt scanning, charts, and PDF/Excel reports. Works fully offline and syncs with its own backend.",
+      ar: "تطبيق محاسبة وإدارة أموال للمتاجر بالعربية أولاً مع محافظ متعددة العملات قابلة للمشاركة بين مساحات العمل وصندوق وديون وقيود متكررة وتذكيرات ومسح إيصالات ورسوم بيانية وتقارير PDF/Excel. يعمل دون اتصال بالكامل ويتزامن مع خادمه الخاص.",
+    },
+    impact: {
+      en: "Built it end to end: Flutter app with a Drift offline mirror and outbox sync engine, NestJS + Prisma + PostgreSQL backend, admin panel, and landing site, covered by 1,200+ automated tests.",
+      ar: "بنيته من البداية للنهاية: تطبيق Flutter مع نسخة Drift دون اتصال ومحرك مزامنة، وخادم NestJS + Prisma + PostgreSQL، ولوحة إدارة وموقع تعريفي، مع أكثر من 1,200 اختبار آلي.",
+    },
+    stack: ["Flutter", "GetX", "Drift", "NestJS", "PostgreSQL"],
+    icon: "/uploads/projects/jeebtak-icon.svg",
+    screenshots: [
+      "/uploads/projects/jeebtak-1.png",
+      "/uploads/projects/jeebtak-2.png",
+      "/uploads/projects/jeebtak-3.png",
+    ],
+    website: "https://jeebtak.com/",
+  },
+  {
+    name: "Returnly Hotel",
+    role: {
+      en: "Hotel Lost & Found App",
+      ar: "تطبيق المفقودات للفنادق",
+    },
+    description: {
+      en: "Bilingual app for hotel staff to report lost, found, and damaged items from guest rooms with photos, while managers track every item to resolution from a live dashboard.",
+      ar: "تطبيق ثنائي اللغة لموظفي الفنادق للإبلاغ عن المفقودات والأغراض التالفة في غرف الضيوف مع الصور، بينما يتابع المدراء كل غرض حتى حله من لوحة إحصائيات مباشرة.",
+    },
+    impact: {
+      en: "Built the employee and admin apps: email/phone login with OTP, photo reports, item status tracking, staff and room management, notifications, light/dark themes, and full RTL. Published on both stores.",
+      ar: "بناء تطبيقي الموظف والمدير: تسجيل دخول بالبريد أو الهاتف مع OTP وتقارير بالصور وتتبع حالة الأغراض وإدارة الموظفين والغرف والتنبيهات والوضع الفاتح والداكن ودعم RTL كامل. منشور على المتجرين.",
+    },
+    stack: ["Flutter", "GetX", "Dio", "OTP auth"],
+    icon: "/uploads/projects/returnly-icon.png",
+    screenshots: [
+      "/uploads/projects/returnly-1.png",
+      "/uploads/projects/returnly-2.png",
+      "/uploads/projects/returnly-3.png",
+    ],
+    playStore:
+      "https://play.google.com/store/apps/details?id=com.returnly.hotel",
+    appStore: "https://apps.apple.com/us/app/returnly-hotel/id6776653278",
+  },
+  {
+    name: "MedMeets",
+    role: {
+      en: "Healthcare Meetings App",
+      ar: "تطبيق مواعيد صحية",
+    },
+    description: {
+      en: "Two-role healthcare platform where providers and partners discover clinics, manage availability, book video or onsite meetings with coupons, and check in with QR codes.",
+      ar: "منصة صحية بدورين يكتشف فيها مقدمو الخدمة والشركاء العيادات ويديرون أوقات التوفر ويحجزون اجتماعات فيديو أو حضورية مع كوبونات ويسجلون الدخول برمز QR.",
+    },
+    impact: {
+      en: "Built role-based flows, calendar and booking, WebRTC video calls with screen sharing, push notifications, and bilingual English/Arabic UI.",
+      ar: "بناء تدفقات حسب الدور والتقويم والحجز ومكالمات فيديو WebRTC مع مشاركة الشاشة والتنبيهات وواجهة ثنائية اللغة.",
+    },
+    stack: ["Flutter", "GetX", "WebRTC", "Firebase Messaging"],
+    icon: "/uploads/projects/medmeets-icon.png",
+    screenshots: [],
+  },
   {
     name: "H1 SMS",
     role: {
@@ -258,27 +324,44 @@ export const projects: PortfolioProject[] = [
     appStore: "https://apps.apple.com/sa/app/wonder-beauties/id6472045044",
   },
   {
-    name: "Jeebtak",
+    name: "Farahna",
     role: {
-      en: "Money Management App",
-      ar: "تطبيق إدارة الأموال",
+      en: "Digital Invitations Platform",
+      ar: "منصة دعوات رقمية",
     },
     description: {
-      en: "Offline-first money management product with multi-currency wallets, receipts, debt tracking, QR flows, charts, and PDF/Excel reports on top of an encrypted local database.",
-      ar: "منتج لإدارة الأموال يعمل دون اتصال مع محافظ متعددة العملات وإيصالات وتتبع ديون وQR ورسوم بيانية وتقارير PDF/Excel فوق قاعدة بيانات محلية مشفرة.",
+      en: "Arabic platform for interactive digital invitations: hosts pick an animated template, edit it, send it to guests over WhatsApp, and track who replied, who attended, and where everyone sits.",
+      ar: "منصة عربية للدعوات الرقمية التفاعلية: يختار صاحب المناسبة قالباً متحركاً ويعدله ويرسله لضيوفه عبر واتساب ويتابع من رد ومن حضر وأين يجلس كل ضيف.",
     },
     impact: {
-      en: "Built the offline-first finance foundation with encrypted local storage, PIN and biometric access, and secure token flows.",
-      ar: "بناء أساس مالي يعمل دون اتصال مع تخزين محلي مشفر ودخول PIN والبصمة وتدفقات وصول آمنة.",
+      en: "Founded and built the product: Next.js 16 with Supabase (PostgreSQL, row-level security, storage), WhatsApp Cloud API sending, RSVP and attendance tracking, automatic seating, and an admin dashboard.",
+      ar: "تأسيس المنتج وبناؤه: Next.js 16 مع Supabase (PostgreSQL وحماية على مستوى الصفوف والتخزين) وإرسال عبر WhatsApp Cloud API وتتبع الردود والحضور وتوزيع مقاعد تلقائي ولوحة إدارة.",
     },
-    stack: ["Flutter", "GetX", "Drift + SQLCipher", "Firebase"],
-    icon: "/uploads/projects/jeebtak-icon.svg",
-    screenshots: [
-      "/uploads/projects/jeebtak-1.png",
-      "/uploads/projects/jeebtak-2.png",
-      "/uploads/projects/jeebtak-3.png",
-    ],
-    hidden: true,
+    stack: ["Next.js", "TypeScript", "Supabase", "WhatsApp API"],
+    icon: "/uploads/projects/farahna-icon.png",
+    screenshots: ["/uploads/projects/farahna-1.jpg"],
+    website: "https://farah-na.com/",
+    web: true,
+  },
+  {
+    name: "Zakio",
+    role: {
+      en: "Social Media Workspace",
+      ar: "منصة إدارة التواصل الاجتماعي",
+    },
+    description: {
+      en: "Social media management for agencies and businesses: publishing and scheduling, a shared inbox for comments and messages, keyword auto-replies, approvals, and WhatsApp campaigns across Facebook, Instagram, WhatsApp, Telegram, and YouTube.",
+      ar: "إدارة التواصل الاجتماعي للوكالات والشركات: نشر وجدولة وصندوق وارد مشترك للتعليقات والرسائل وردود تلقائية بالكلمات المفتاحية وموافقات وحملات واتساب عبر فيسبوك وإنستغرام وواتساب وتلغرام ويوتيوب.",
+    },
+    impact: {
+      en: "Co-founded and co-built the bilingual web app and ASP.NET Core API, including an MCP connector with OAuth 2.1 that lets users work in Zakio from Claude or ChatGPT.",
+      ar: "شاركت في تأسيس وبناء تطبيق الويب ثنائي اللغة وخادم ASP.NET Core، بما فيه موصل MCP مع OAuth 2.1 يتيح للمستخدمين العمل داخل Zakio من Claude أو ChatGPT.",
+    },
+    stack: ["Next.js", "ASP.NET Core", "Meta APIs", "MCP"],
+    icon: "/uploads/projects/zakio-icon.png",
+    screenshots: ["/uploads/projects/zakio-1.jpg"],
+    website: "https://social-zakio.com/",
+    web: true,
   },
   {
     name: "Ghassan Ahmad",
@@ -330,24 +413,36 @@ export const experience: ExperienceItem[] = [
     ],
   },
   {
-    company: "Freelance",
+    company: "Tarboush Tech",
     location: {
-      en: "Remote",
-      ar: "عن بُعد",
+      en: "Damascus, Syria / Remote",
+      ar: "دمشق، سوريا / عن بُعد",
     },
     role: {
-      en: "Freelance Web Developer",
-      ar: "مطور ويب مستقل",
+      en: "Founder & Lead Developer",
+      ar: "المؤسس والمطور الرئيسي",
     },
     period: "2025 - Present",
     points: [
       {
-        en: "Designed and delivered a bilingual Arabic/English photographer website (Ghassan Ahmad) with seasonal offers, work galleries, WhatsApp booking, and localized SEO.",
-        ar: "تصميم وتسليم موقع ثنائي اللغة لمصور (غسان أحمد) مع عروض موسمية ومعارض أعمال وحجز عبر WhatsApp وSEO مترجم.",
+        en: "Founded a product studio that builds and runs its own apps end to end, from architecture and design to backend, store release, and support.",
+        ar: "تأسيس استوديو منتجات يبني تطبيقاته الخاصة ويديرها من البداية للنهاية، من المعمارية والتصميم إلى الخادم والنشر على المتاجر والدعم.",
       },
       {
-        en: "Built the full web stack with Next.js, TypeScript, and Prisma, including a database-backed admin dashboard with image uploads and per-locale SEO control.",
-        ar: "بناء حزمة ويب كاملة باستخدام Next.js وTypeScript وPrisma تشمل لوحة إدارة مدعومة بقاعدة بيانات ورفع صور وتحكم SEO لكل لغة.",
+        en: "Built Jeebtak, an offline-first Flutter accounting app with a Drift sync engine and a NestJS + Prisma + PostgreSQL backend, covered by 1,200+ automated tests.",
+        ar: "بناء جيبتك، تطبيق محاسبة Flutter يعمل دون اتصال مع محرك مزامنة Drift وخادم NestJS + Prisma + PostgreSQL ومغطى بأكثر من 1,200 اختبار آلي.",
+      },
+      {
+        en: "Launched Farahna (farah-na.com), a Next.js + Supabase digital invitations platform with WhatsApp sending, RSVP tracking, and automatic seating.",
+        ar: "إطلاق فرحنا (farah-na.com)، منصة دعوات رقمية مبنية على Next.js وSupabase مع إرسال عبر واتساب وتتبع الردود وتوزيع مقاعد تلقائي.",
+      },
+      {
+        en: "Co-built Zakio (social-zakio.com), a social media workspace on Next.js and ASP.NET Core, including an MCP connector that lets Claude and ChatGPT act inside the product.",
+        ar: "المشاركة في بناء Zakio (social-zakio.com)، منصة إدارة تواصل اجتماعي على Next.js وASP.NET Core، بما فيها موصل MCP يتيح لـClaude وChatGPT العمل داخل المنتج.",
+      },
+      {
+        en: "Delivered client work such as the Ghassan Ahmad bilingual photographer website with an admin dashboard, image uploads, and localized SEO.",
+        ar: "تسليم أعمال لعملاء مثل موقع المصور غسان أحمد ثنائي اللغة مع لوحة إدارة ورفع صور وSEO مترجم.",
       },
     ],
   },
@@ -429,21 +524,21 @@ export const skillGroups: SkillGroup[] = [
       en: "Mobile",
       ar: "الموبايل",
     },
-    items: ["Flutter", "Dart", "GetX", "Riverpod", "BLoC", "Patrol tests", "Mockito", "Widget tests"],
+    items: ["Flutter", "Dart", "GetX", "Riverpod", "BLoC", "Dio", "Drift", "SQLCipher", "WebRTC", "Patrol tests", "Mockito", "Widget tests"],
   },
   {
     title: {
       en: "Web",
       ar: "الويب",
     },
-    items: ["Next.js", "TypeScript", "React", "Prisma", "Tailwind CSS", "i18n", "SEO"],
+    items: ["Next.js", "TypeScript", "React", "Prisma", "Tailwind CSS", "next-intl", "SEO"],
   },
   {
     title: {
       en: "Backend & Data",
       ar: "الخلفية والبيانات",
     },
-    items: ["Firebase", "Firestore", "Cloud Functions", "SQL", "Stored procedures", "REST", "GraphQL", "IMAP"],
+    items: ["NestJS", "ASP.NET Core", "PostgreSQL", "Supabase", "Firebase", "Firestore", "SQL", "REST", "GraphQL", "Docker"],
   },
   {
     title: {
@@ -451,7 +546,11 @@ export const skillGroups: SkillGroup[] = [
       ar: "أنظمة المنتج",
     },
     items: [
+      "Offline-first sync",
       "Push notifications",
+      "Video calls",
+      "WhatsApp Cloud API",
+      "MCP / AI integrations",
       "Deep linking",
       "Google Maps",
       "In-app purchases",

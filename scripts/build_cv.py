@@ -8,8 +8,8 @@ from docx.shared import Inches, Pt, RGBColor
 
 
 OUTPUT = "public/Omar_Tarboush_CV.docx"
-PORTFOLIO_URL = "https://omartarboush.github.io/portfolio/"
-PORTFOLIO_LABEL = "omartarboush/portfolio"
+PORTFOLIO_URL = "https://omartarboosh.c-hive.com/"
+PORTFOLIO_LABEL = "omartarboosh.c-hive.com"
 LINKEDIN_URL = "https://sy.linkedin.com/in/omar-tarboush"
 LINKEDIN_LABEL = "Omar Tarboush"
 
@@ -171,7 +171,7 @@ def build():
     subtitle.paragraph_format.space_after = Pt(1)
     add_text(
         subtitle,
-        "Flutter Mobile & Web Developer | AI Graduate",
+        "Senior Flutter Developer | Founder, Tarboush Tech | AI Graduate",
         size=9.8,
         bold=True,
         color=ACCENT,
@@ -194,7 +194,7 @@ def build():
     add_section_heading(doc, "Professional Summary")
     add_compact_paragraph(
         doc,
-        "Flutter developer and AI graduate with 4+ years of production mobile app experience and 12+ applications across the UAE, Saudi Arabia, and Syria. Strong in Flutter, Firebase, GetX, Riverpod, BLoC, REST/GraphQL APIs, Google Maps, deep links, notifications, secure access, and Patrol automated app testing. Delivered and maintained published apps across communication, food, beauty, task management, accounting, and location-based products, plus bilingual web delivery with Next.js.",
+        "Senior Flutter developer and AI graduate with 4+ years of production mobile experience and 12+ apps shipped across the UAE, Saudi Arabia, and Syria. Founder of Tarboush Tech, where I build and run my own products end to end. Strong in Flutter, GetX, Riverpod, BLoC, Dio, Firebase, offline-first sync, REST/GraphQL, WebRTC video calls, notifications, deep links, secure access, and Patrol automated testing. Shipped apps in accounting, hospitality, healthcare, communication, food, beauty, and social products, and own the backend and web side when needed with NestJS, ASP.NET Core, Supabase, and Next.js.",
         size=8.05,
     )
 
@@ -204,11 +204,11 @@ def build():
 
     add_section_heading(doc, "Core Skills")
     skill_rows = [
-        ("Mobile", "Flutter, Dart, GetX, Riverpod, BLoC, Patrol tests, Mockito, widget and integration testing"),
-        ("Web", "Next.js, TypeScript, React, Prisma, Tailwind CSS, next-intl (i18n), SEO"),
-        ("Backend/Data", "Firebase Auth, Firestore, Messaging, Cloud Functions, SQL, stored procedures, views"),
-        ("Integrations", "REST APIs, GraphQL APIs, Google Maps, deep linking, push notifications, in-app purchases"),
-        ("Security/Delivery", "Patrol automated app testing, PIN access, role-based access, data encryption, cloud backup, caching, Git, GitLab, GitHub"),
+        ("Mobile", "Flutter, Dart, GetX, Riverpod, BLoC, Dio, Drift, SQLCipher, offline-first sync, WebRTC, Patrol, Mockito, widget and integration tests"),
+        ("Backend/Data", "NestJS, Prisma, PostgreSQL, ASP.NET Core, Supabase (RLS), Firebase Auth/Firestore/Messaging, SQL, stored procedures, Docker"),
+        ("Web", "Next.js, TypeScript, React, Tailwind CSS, next-intl (Arabic/English, RTL), SEO, admin dashboards"),
+        ("Integrations", "REST, GraphQL, Google Maps, deep links, push notifications, WhatsApp Cloud API, Meta APIs, MCP/OAuth 2.1 AI connectors"),
+        ("Security/Delivery", "PIN and biometric access, role-based access, encryption, OTP auth, CI gates, code review, Git, GitHub, GitLab, App Store and Play releases"),
     ]
     for label, value in skill_rows:
         add_labeled_line(doc, label, value, size=7.75)
@@ -228,13 +228,16 @@ def build():
     )
     add_role(
         doc,
-        "Freelance Web Developer",
-        "Freelance",
-        "Remote",
+        "Founder & Lead Developer",
+        "Tarboush Tech",
+        "Damascus, Syria / Remote",
         "2025 - Present",
         [
-            "Designed and delivered a bilingual Arabic/English photographer website (Ghassan Ahmad) with seasonal offers, work galleries, WhatsApp booking, and localized SEO.",
-            "Built the full web stack with Next.js, TypeScript, and Prisma, including a database-backed admin dashboard with image uploads and per-locale SEO control.",
+            "Founded a product studio that builds and runs its own apps end to end, from architecture and design to backend, store release, and support.",
+            "Built Jeebtak, an offline-first Flutter accounting app with a Drift sync engine and a NestJS + Prisma + PostgreSQL backend, covered by 1,200+ automated tests.",
+            "Launched Farahna (farah-na.com), a Next.js + Supabase digital invitations platform with WhatsApp sending, RSVP tracking, and automatic seating.",
+            "Co-built Zakio (social-zakio.com), a social media workspace on Next.js and ASP.NET Core, including an MCP connector that lets Claude and ChatGPT act inside the product.",
+            "Delivered client work such as the Ghassan Ahmad bilingual photographer website with an admin dashboard, image uploads, and localized SEO.",
         ],
     )
     add_role(
@@ -272,7 +275,33 @@ def build():
         ],
     )
 
-    add_section_heading(doc, "Selected Projects")
+    add_section_heading(doc, "Mobile Apps")
+    add_project(
+        doc,
+        "Jeebtak",
+        "Shop Accounting App",
+        "Arabic-first accounting app with shared multi-currency wallets, cashbox, debts, reminders, receipt scanning, and PDF/Excel reports. Built end to end: Flutter app with a Drift offline mirror and outbox sync, NestJS backend, admin panel, and landing site.",
+        "Flutter, GetX, Drift, NestJS, Prisma, PostgreSQL",
+        "jeebtak.com",
+        links_label="Web",
+    )
+    add_project(
+        doc,
+        "Returnly Hotel",
+        "Hotel Lost & Found App",
+        "Bilingual app for hotel staff to report lost, found, and damaged items with photos, and for managers to track every item from a live dashboard. OTP login, staff and room management, notifications, light/dark themes, full RTL.",
+        "Flutter, GetX, Dio, GetStorage",
+        "Play Store, App Store",
+    )
+    add_project(
+        doc,
+        "MedMeets",
+        "Healthcare Meetings App",
+        "Two-role healthcare platform for providers and partners: clinic discovery, availability calendar, video or onsite booking with coupons, QR check-in, and WebRTC video calls with screen sharing.",
+        "Flutter, GetX, Dio, WebRTC, Firebase Messaging",
+        "Android, iOS",
+        links_label="Platforms",
+    )
     add_project(
         doc,
         "H1 SMS",
@@ -321,16 +350,25 @@ def build():
         "Flutter, Firebase, E-commerce, Consultations",
         "Play Store, App Store",
     )
-    # Jeebtak hidden for now — restore by uncommenting this block.
-    # add_project(
-    #     doc,
-    #     "Jeebtak",
-    #     "Shop Accounting App",
-    #     "Offline-first shop accounting product with multi-currency wallets, receipts, debt tracking, QR flows, PDF/Excel reports, SQLCipher-encrypted storage, and PIN/biometric access.",
-    #     "Flutter, GetX, Drift, SQLCipher, Firebase",
-    #     "Pre-launch (Android, iOS)",
-    #     links_label="Status",
-    # )
+    add_section_heading(doc, "Web Products")
+    add_project(
+        doc,
+        "Farahna",
+        "Digital Invitations Platform",
+        "Founded and built an Arabic interactive invitations platform: hosts pick an animated template, send it over WhatsApp, and track replies, attendance, and seating. Next.js 16 with Supabase (PostgreSQL, row-level security, storage).",
+        "Next.js, TypeScript, Supabase, WhatsApp Cloud API",
+        "farah-na.com",
+        links_label="Web",
+    )
+    add_project(
+        doc,
+        "Zakio",
+        "Social Media Workspace",
+        "Co-founded and co-built a workspace for agencies to publish, schedule, answer comments and messages, run keyword auto-replies, and send WhatsApp campaigns across Facebook, Instagram, WhatsApp, Telegram, and YouTube. Added an MCP connector with OAuth 2.1 for Claude and ChatGPT.",
+        "Next.js, ASP.NET Core, Meta APIs, MCP",
+        "social-zakio.com",
+        links_label="Web",
+    )
     add_project(
         doc,
         "Ghassan Ahmad",

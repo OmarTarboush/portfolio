@@ -67,7 +67,7 @@ const copy = {
     roleText:
       "I work across architecture, Firebase, REST/GraphQL, maps, deep links, notifications, secure access, Patrol tests, and release delivery.",
     experience: "Experience",
-    experienceTitle: "Production roles across UAE, Saudi Arabia, and Syria.",
+    experienceTitle: "Production roles across UAE, Saudi Arabia, and Syria, plus my own product studio.",
     skills: "Technical system",
     skillsTitle: "Technologies grouped where they matter.",
     contactSection: "Contact",
@@ -119,7 +119,7 @@ const copy = {
     roleText:
       "أعمل على المعمارية وFirebase وREST/GraphQL والخرائط والروابط العميقة والتنبيهات والوصول الآمن واختبارات Patrol والتسليم.",
     experience: "الخبرة",
-    experienceTitle: "أدوار إنتاجية ضمن الإمارات والسعودية وسوريا.",
+    experienceTitle: "أدوار إنتاجية ضمن الإمارات والسعودية وسوريا، إضافة إلى استوديو منتجاتي الخاص.",
     skills: "النظام التقني",
     skillsTitle: "التقنيات مجمعة في المكان الصحيح.",
     contactSection: "التواصل",
@@ -142,7 +142,10 @@ const copy = {
 const whatsappHref = "https://wa.me/963941717409";
 const gmailHref = `mailto:${profile.email}`;
 const siteBasePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-const featuredProjectNames = new Set(["H1 SMS", "Mapy", "Ghassan Ahmad"]);
+const featuredProjectNames = new Set(["Jeebtak", "Returnly Hotel", "Farahna"]);
+const wallProjects = projects
+  .filter((project) => !project.hidden && !project.web && project.screenshots.length > 0)
+  .slice(0, 4);
 
 function publicAsset(src: string) {
   return src.startsWith("/") ? `${siteBasePath}${src}` : src;
@@ -168,7 +171,7 @@ export default function HomePage() {
       ),
     [],
   );
-  const backgroundProjects = useMemo(() => projects.slice(0, 4), []);
+  const backgroundProjects = wallProjects;
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -606,7 +609,7 @@ function HeroAppWall({
             </div>
           </div>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            {projects.slice(0, 4).map((project, index) => (
+            {wallProjects.map((project, index) => (
               <motion.div
                 key={project.name}
                 className={`group relative min-h-[220px] overflow-hidden rounded-[28px] border border-border bg-background/80 p-4 ${index > 1 ? "hidden sm:block" : ""}`}
@@ -716,8 +719,8 @@ function ProjectCard({
             <div
               className={
                 project.web
-                  ? "grid content-start gap-3 sm:gap-5"
-                  : "grid grid-cols-3 gap-2 sm:gap-4"
+                  ? "grid content-start gap-3 self-center sm:gap-5"
+                  : "grid grid-cols-3 items-start gap-2 self-center sm:gap-4"
               }
             >
               {project.screenshots.map((screenshot, screenshotIndex) => (
@@ -735,7 +738,7 @@ function ProjectCard({
                   className={`group relative overflow-hidden rounded-[18px] border border-border bg-background p-1.5 text-left transition duration-300 hover:-translate-y-2 hover:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${
                     project.web
                       ? "sm:rounded-[24px] sm:p-2.5"
-                      : `min-h-[180px] sm:min-h-[390px] sm:rounded-[28px] sm:p-3 ${
+                      : `sm:rounded-[28px] sm:p-3 ${
                           screenshotIndex === 1
                             ? "sm:mt-8"
                             : screenshotIndex === 2
@@ -761,7 +764,7 @@ function ProjectCard({
                     className={
                       project.web
                         ? "w-full rounded-[14px] object-cover object-top sm:rounded-[18px]"
-                        : "h-full max-h-[250px] w-full rounded-[14px] object-contain object-top sm:max-h-[620px] sm:rounded-[20px]"
+                        : "h-auto w-full rounded-[14px] object-contain object-top sm:rounded-[20px]"
                     }
                   />
                   <span className="absolute inset-x-2 bottom-2 translate-y-3 rounded-full bg-background/92 px-2 py-2 text-center text-[10px] font-black opacity-0 shadow-xl transition duration-300 group-hover:translate-y-0 group-hover:opacity-100 sm:inset-x-6 sm:bottom-6 sm:px-4 sm:py-3 sm:text-xs">
