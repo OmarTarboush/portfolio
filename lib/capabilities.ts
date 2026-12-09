@@ -45,7 +45,7 @@ export const multiRoleApps: { app: string; roles: { name: T; does: T }[] }[] = [
 export type IntegrationIcon =
   | "map" | "video" | "screen" | "flame" | "bell" | "whatsapp" | "meta" | "bot" | "database" | "lock"
   | "key" | "qr" | "sheet" | "braces" | "radio" | "mail" | "link" | "test" | "send" | "sparkles"
-  | "chat" | "pin" | "cart" | "calendar";
+  | "chat" | "pin" | "cart" | "calendar" | "pdf";
 
 /**
  * Third-party services and platform features.
@@ -71,7 +71,8 @@ export const integrations: { id: string; icon: IntegrationIcon; name: T; apps: s
   { id: "otp", icon: "key", name: { en: "OTP sign-in", ar: "تسجيل الدخول برمز OTP" }, apps: ["Aklat24", "Returnly Hotel", "MedMeets", "Jeebtak", "Zakio", "Wonder Beauties", "Mapy", "H1 SMS", "H1 Mail", "H1 Assignment"] },
   { id: "google", icon: "key", name: { en: "Google sign-in and two-step verification", ar: "الدخول بحساب Google والتحقق بخطوتين" }, apps: ["Jeebtak", "Zakio"] },
   { id: "qr", icon: "qr", name: { en: "QR codes and scanning", ar: "رموز QR والمسح" }, apps: ["MedMeets", "Jeebtak", "Farahna"] },
-  { id: "reports", icon: "sheet", name: { en: "Receipt scanning, PDF and Excel", ar: "مسح الإيصالات وتقارير PDF وExcel" }, apps: ["Jeebtak"] },
+  { id: "pdf", icon: "pdf", name: { en: "PDF reports and export", ar: "تقارير PDF وتصديرها" }, apps: ["Jeebtak", "Returnly Hotel", "Zakio", "Farahna"] },
+  { id: "reports", icon: "sheet", name: { en: "Receipt scanning and Excel export", ar: "مسح الإيصالات وتصدير Excel" }, apps: ["Jeebtak"] },
   { id: "api", icon: "braces", name: { en: "GraphQL and REST APIs", ar: "واجهات GraphQL وREST" }, apps: ["Mapy", "Aklat24", "Returnly Hotel", "Wonder Beauties", "MedMeets", "Jeebtak"] },
   { id: "realtime", icon: "radio", name: { en: "Real-time updates", ar: "تحديثات لحظية" }, apps: ["H1 Assignment", "MedMeets", "Zakio"] },
   { id: "imap", icon: "mail", name: { en: "Email: one-time codes and IMAP mailboxes", ar: "البريد: رموز التحقق وصناديق IMAP" }, apps: ["Aklat24", "Returnly Hotel", "MedMeets", "Jeebtak", "Zakio", "Wonder Beauties", "Mapy", "H1 SMS", "H1 Mail", "H1 Assignment"] },
