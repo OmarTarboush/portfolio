@@ -8,6 +8,7 @@ import { Hero } from "@/components/site/Hero";
 import { Capabilities } from "@/components/site/Capabilities";
 import { SyncSimulator } from "@/components/site/SyncSimulator";
 import { DesktopNav } from "@/components/site/DesktopNav";
+import { LangSwitch } from "@/components/site/LangSwitch";
 import { MobileMenu } from "@/components/site/MobileMenu";
 import { Magnetic, TapCursor } from "@/components/site/ui";
 import { WorkList } from "@/components/site/WorkList";
@@ -126,13 +127,7 @@ export default function HomePage() {
       >
         {text.skip}
       </a>
-      {wipe > 0 && (
-        <div key={wipe} className={`lang-wipe ${wipeTo === "en" ? "lang-wipe-rtl" : ""}`} role="status">
-          <span className="lang-wipe-label" dir={wipeTo === "ar" ? "rtl" : "ltr"} lang={wipeTo}>
-            {wipeTo === "ar" ? "التحويل إلى العربية" : "Switching to English"}
-          </span>
-        </div>
-      )}
+      {wipe > 0 && <LangSwitch key={wipe} from={wipeTo === "ar" ? "en" : "ar"} to={wipeTo} />}
       <TapCursor />
 
       <header
