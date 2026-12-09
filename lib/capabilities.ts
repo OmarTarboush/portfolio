@@ -71,7 +71,7 @@ export const integrations: { id: string; icon: IntegrationIcon; name: T; apps: s
   { id: "auth", icon: "key", name: { en: "OTP, Google sign-in and two-step verification", ar: "الدخول برمز OTP وحساب Google والتحقق بخطوتين" }, apps: ["Returnly Hotel", "Jeebtak", "Zakio"] },
   { id: "qr", icon: "qr", name: { en: "QR codes and scanning", ar: "رموز QR والمسح" }, apps: ["MedMeets", "Jeebtak", "Farahna"] },
   { id: "reports", icon: "sheet", name: { en: "Receipt scanning, PDF and Excel", ar: "مسح الإيصالات وتقارير PDF وExcel" }, apps: ["Jeebtak"] },
-  { id: "api", icon: "braces", name: { en: "GraphQL and REST APIs", ar: "واجهات GraphQL وREST" }, apps: ["Mapy", "Aklat24", "Returnly Hotel"] },
+  { id: "api", icon: "braces", name: { en: "GraphQL and REST APIs", ar: "واجهات GraphQL وREST" }, apps: ["Mapy", "Aklat24", "Returnly Hotel", "Wonder Beauties", "MedMeets", "Jeebtak"] },
   { id: "realtime", icon: "radio", name: { en: "Real-time updates", ar: "تحديثات لحظية" }, apps: ["H1 Assignment", "MedMeets", "Zakio"] },
   { id: "imap", icon: "mail", name: { en: "Email over IMAP", ar: "البريد عبر IMAP" }, apps: ["H1 Mail"] },
   { id: "links", icon: "link", name: { en: "Deep links: share products and profiles in and out of the app", ar: "روابط عميقة: مشاركة المنتجات والحسابات داخل التطبيق وخارجه" }, apps: ["Aklat24", "Jeebtak"] },
