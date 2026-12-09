@@ -1,5 +1,13 @@
 import type { Metadata } from "next";
+import { Readex_Pro } from "next/font/google";
 import "./globals.css";
+
+const readex = Readex_Pro({
+  subsets: ["latin", "arabic"],
+  weight: ["300", "400", "500", "600"],
+  variable: "--font-readex",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: {
@@ -7,25 +15,38 @@ export const metadata: Metadata = {
     template: "%s - Omar Tarboush",
   },
   description:
-    "Senior Flutter developer, AI graduate, and founder of Tarboush Tech, with production apps across Flutter, GetX, Riverpod, Firebase, offline sync, REST, GraphQL, NestJS, and Next.js.",
+    "Senior Flutter developer and AI graduate. Sole developer on production apps for hotels and healthcare; builds offline-first apps with their backends.",
   openGraph: {
     title: "Omar Tarboush - Senior Flutter Developer",
     description:
-      "Production mobile apps, secure workflows, Firebase systems, and polished Flutter interfaces.",
+      "Shipped Flutter apps you can try on the page: a 3D phone, an offline-sync simulator, and a role demo.",
   },
 };
 
-export default async function RootLayout({
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  mainEntity: {
+    "@type": "Person",
+    name: "Omar Tarboush",
+    jobTitle: "Senior Flutter Developer",
+    email: "mailto:omartarboush191@gmail.com",
+    address: { "@type": "PostalAddress", addressLocality: "Damascus", addressCountry: "SY" },
+    sameAs: ["https://sy.linkedin.com/in/omar-tarboush"],
+    knowsLanguage: ["ar", "en"],
+  },
+};
+
+export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      dir="ltr"
-      suppressHydrationWarning
-      className="h-full antialiased"
-    >
-      <body className="min-h-full flex flex-col bg-background text-foreground">
+    <html lang="en" dir="ltr" suppressHydrationWarning className={`light ${readex.variable} antialiased`}>
+      <body className="min-h-dvh">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         {children}
       </body>
     </html>

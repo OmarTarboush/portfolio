@@ -171,7 +171,7 @@ def build():
     subtitle.paragraph_format.space_after = Pt(1)
     add_text(
         subtitle,
-        "Senior Flutter Developer | Founder, Tarboush Tech | AI Graduate",
+        "Senior Flutter Developer | Mobile & Web | AI Graduate",
         size=9.8,
         bold=True,
         color=ACCENT,
@@ -194,7 +194,7 @@ def build():
     add_section_heading(doc, "Professional Summary")
     add_compact_paragraph(
         doc,
-        "Senior Flutter developer and AI graduate with 4+ years of production mobile experience and 12+ apps shipped across the UAE, Saudi Arabia, and Syria. Founder of Tarboush Tech, where I build and run my own products end to end. Strong in Flutter, GetX, Riverpod, BLoC, Dio, Firebase, offline-first sync, REST/GraphQL, WebRTC video calls, notifications, deep links, secure access, and Patrol automated testing. Shipped apps in accounting, hospitality, healthcare, communication, food, beauty, and social products, and own the backend and web side when needed with NestJS, ASP.NET Core, Supabase, and Next.js.",
+        "Senior Flutter developer and AI graduate with 4+ years of production mobile experience and 12+ apps shipped across the UAE, Saudi Arabia, and Syria. Strong in Flutter, GetX, Riverpod, BLoC, Dio, Firebase, offline-first sync, REST/GraphQL, WebRTC video calls, notifications, deep links, secure access, and Patrol automated testing. Shipped apps in accounting, hospitality, healthcare, communication, food, beauty, and social products, plus personal projects that add backend and web experience with NestJS, ASP.NET Core, Supabase, and Next.js.",
         size=8.05,
     )
 
@@ -224,20 +224,19 @@ def build():
             "Managed project timelines, delegated development tasks, and coordinated cross-functional delivery.",
             "Implemented Riverpod state management and optimized data queries for stronger app performance.",
             "Integrated Firebase Auth, Firestore, Analytics, third-party REST APIs, Patrol automated app tests, widget tests, and integration tests.",
+            "Sole developer on Returnly Hotel, owning it from architecture to App Store and Google Play release: a bilingual lost-and-found app for hotel staff with OTP login, photo reports, and a manager dashboard.",
+            "Sole developer on MedMeets, a two-role healthcare meetings app with calendar booking, QR check-in, and WebRTC video calls with screen sharing.",
         ],
     )
     add_role(
         doc,
-        "Founder & Lead Developer",
-        "Tarboush Tech",
-        "Damascus, Syria / Remote",
+        "Freelance Web Developer",
+        "Freelance",
+        "Remote",
         "2025 - Present",
         [
-            "Founded a product studio that builds and runs its own apps end to end, from architecture and design to backend, store release, and support.",
-            "Built Jeebtak, an offline-first Flutter accounting app with a Drift sync engine and a NestJS + Prisma + PostgreSQL backend, covered by 1,200+ automated tests.",
-            "Launched Farahna (farah-na.com), a Next.js + Supabase digital invitations platform with WhatsApp sending, RSVP tracking, and automatic seating.",
-            "Co-built Zakio (social-zakio.com), a social media workspace on Next.js and ASP.NET Core, including an MCP connector that lets Claude and ChatGPT act inside the product.",
-            "Delivered client work such as the Ghassan Ahmad bilingual photographer website with an admin dashboard, image uploads, and localized SEO.",
+            "Designed and delivered a bilingual Arabic/English photographer website (Ghassan Ahmad) with seasonal offers, work galleries, WhatsApp booking, and localized SEO.",
+            "Built the full web stack with Next.js, TypeScript, and Prisma, including a database-backed admin dashboard with image uploads and per-locale SEO control.",
         ],
     )
     add_role(
@@ -275,16 +274,7 @@ def build():
         ],
     )
 
-    add_section_heading(doc, "Mobile Apps")
-    add_project(
-        doc,
-        "Jeebtak",
-        "Shop Accounting App",
-        "Arabic-first accounting app with shared multi-currency wallets, cashbox, debts, reminders, receipt scanning, and PDF/Excel reports. Built end to end: Flutter app with a Drift offline mirror and outbox sync, NestJS backend, admin panel, and landing site.",
-        "Flutter, GetX, Drift, NestJS, Prisma, PostgreSQL",
-        "jeebtak.com",
-        links_label="Web",
-    )
+    add_section_heading(doc, "Selected Projects")
     add_project(
         doc,
         "Returnly Hotel",
@@ -350,25 +340,6 @@ def build():
         "Flutter, Firebase, E-commerce, Consultations",
         "Play Store, App Store",
     )
-    add_section_heading(doc, "Web Products")
-    add_project(
-        doc,
-        "Farahna",
-        "Digital Invitations Platform",
-        "Founded and built an Arabic interactive invitations platform: hosts pick an animated template, send it over WhatsApp, and track replies, attendance, and seating. Next.js 16 with Supabase (PostgreSQL, row-level security, storage).",
-        "Next.js, TypeScript, Supabase, WhatsApp Cloud API",
-        "farah-na.com",
-        links_label="Web",
-    )
-    add_project(
-        doc,
-        "Zakio",
-        "Social Media Workspace",
-        "Co-founded and co-built a workspace for agencies to publish, schedule, answer comments and messages, run keyword auto-replies, and send WhatsApp campaigns across Facebook, Instagram, WhatsApp, Telegram, and YouTube. Added an MCP connector with OAuth 2.1 for Claude and ChatGPT.",
-        "Next.js, ASP.NET Core, Meta APIs, MCP",
-        "social-zakio.com",
-        links_label="Web",
-    )
     add_project(
         doc,
         "Ghassan Ahmad",
@@ -377,6 +348,35 @@ def build():
         "Next.js, TypeScript, Prisma, i18n",
         "Web (landing site + admin dashboard)",
         links_label="Platform",
+    )
+
+    add_section_heading(doc, "Personal Projects")
+    add_project(
+        doc,
+        "Jeebtak",
+        "Shop Accounting App",
+        "Arabic-first accounting app with shared multi-currency wallets, cashbox, debts, reminders, receipt scanning, and PDF/Excel reports. Built end to end: Flutter app with a Drift offline mirror and outbox sync, NestJS backend, admin panel, and landing site.",
+        "Flutter, GetX, Drift, NestJS, Prisma, PostgreSQL",
+        "jeebtak.com",
+        links_label="Web",
+    )
+    add_project(
+        doc,
+        "Farahna",
+        "Digital Invitations Platform",
+        "Arabic interactive invitations platform: hosts pick an animated template, send it over WhatsApp, and track replies, attendance, and seating. Next.js 16 with Supabase (PostgreSQL, row-level security, storage).",
+        "Next.js, TypeScript, Supabase, WhatsApp Cloud API",
+        "farah-na.com",
+        links_label="Web",
+    )
+    add_project(
+        doc,
+        "Zakio",
+        "Social Media Workspace",
+        "Built with a partner: a workspace for agencies to publish, schedule, answer comments and messages, run keyword auto-replies, and send WhatsApp campaigns across Facebook, Instagram, WhatsApp, Telegram, and YouTube. Added an MCP connector with OAuth 2.1 for Claude and ChatGPT.",
+        "Next.js, ASP.NET Core, Meta APIs, MCP",
+        "social-zakio.com",
+        links_label="Web",
     )
 
     doc.save(OUTPUT)
