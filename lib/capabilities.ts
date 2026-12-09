@@ -67,5 +67,5 @@ export const integrations: { id: string; icon: IntegrationIcon; name: T; apps: s
   { id: "realtime", icon: "radio", name: { en: "Real-time updates", ar: "تحديثات لحظية" }, apps: ["H1 Assignment", "MedMeets", "Zakio"] },
   { id: "imap", icon: "mail", name: { en: "Email over IMAP", ar: "البريد عبر IMAP" }, apps: ["H1 Mail"] },
   { id: "links", icon: "link", name: { en: "Deep links", ar: "الروابط العميقة" }, apps: ["Aklat24", "Jeebtak"] },
-  { id: "tests", icon: "test", name: { en: "App test automation: Patrol and integration tests", ar: "أتمتة اختبار التطبيقات: Patrol واختبارات التكامل" }, apps: ["Aklat24", "Jeebtak"] },
+  { id: "tests", icon: "test", name: { en: "App test automation: Patrol and integration tests", ar: "أتمتة اختبار التطبيقات: Patrol واختبارات التكامل" }, apps: ["Aklat24", "Jeebtak", "Returnly Hotel", "MedMeets"] },
 ];
