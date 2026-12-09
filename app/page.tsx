@@ -67,6 +67,22 @@ export default function HomePage() {
     localStorage.setItem("theme", theme);
   }, [theme]);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const html = document.documentElement;
+    html.style.overflow = "hidden";
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setMenuOpen(false);
+    const wide = window.matchMedia("(min-width: 1024px)");
+    const onWide = () => wide.matches && setMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    wide.addEventListener("change", onWide);
+    return () => {
+      html.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+      wide.removeEventListener("change", onWide);
+    };
+  }, [menuOpen]);
+
   const switchLanguage = () => {
     const next: Locale = locale === "en" ? "ar" : "en";
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -92,7 +108,7 @@ export default function HomePage() {
 
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300 ${
-          scrolled || menuOpen ? "bg-bench/85 shadow-[0_1px_0_var(--line)] backdrop-blur-xl" : ""
+          menuOpen ? "bg-bench shadow-[0_1px_0_var(--line)]" : scrolled ? "bg-bench/85 shadow-[0_1px_0_var(--line)] backdrop-blur-xl" : ""
         }`}
       >
         <nav dir={dir} className="wrap flex h-16 items-center justify-between gap-3">
@@ -135,6 +151,7 @@ export default function HomePage() {
               className="icon-btn lg:hidden"
               onClick={() => setMenuOpen((open) => !open)}
               aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
               aria-label={text.menu}
             >
               {menuOpen ? <X size={20} aria-hidden /> : <Menu size={20} aria-hidden />}
@@ -144,24 +161,48 @@ export default function HomePage() {
         <AnimatePresence>
           {menuOpen && (
             <motion.div
+              id="mobile-menu"
               dir={dir}
-              initial={{ height: 0 }}
-              animate={{ height: "auto" }}
-              exit={{ height: 0 }}
-              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="overflow-hidden lg:hidden"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="fixed inset-x-0 bottom-0 top-16 flex flex-col overflow-y-auto bg-bench lg:hidden"
             >
-              <div className="wrap grid pb-4">
-                {text.nav.map(([href, label]) => (
-                  <a
+              <nav className="wrap grid flex-1 content-start pt-4" aria-label={text.menu}>
+                {text.nav.map(([href, label], i) => (
+                  <motion.a
                     key={href}
                     href={href}
                     onClick={() => setMenuOpen(false)}
-                    className="border-t border-line py-3.5 text-lg"
+                    initial={{ opacity: 0, x: dir === "rtl" ? -16 : 16 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.04 * i, duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                    className="group flex items-center justify-between border-b border-line py-4 text-2xl font-medium"
                   >
                     {label}
-                  </a>
+                    <span aria-hidden className="text-muted transition-transform duration-200 group-active:translate-x-1 rtl:-scale-x-100">
+                      →
+                    </span>
+                  </motion.a>
                 ))}
+              </nav>
+              <div
+                className="wrap grid grid-cols-2 gap-2 pt-6"
+                style={{ paddingBottom: "max(1.25rem, env(safe-area-inset-bottom))" }}
+              >
+                <a href={`mailto:${profile.email}`} className="btn btn-solid">
+                  <Mail size={17} aria-hidden />
+                  {text.email}
+                </a>
+                <a href={whatsapp} target="_blank" rel="noreferrer" className="btn btn-line">
+                  <MessageCircle size={17} aria-hidden />
+                  {text.whatsapp}
+                </a>
+                <a href={asset("/Omar_Tarboush_CV.pdf")} className="btn btn-line col-span-2">
+                  <Download size={17} aria-hidden />
+                  {text.cv}
+                </a>
               </div>
             </motion.div>
           )}
@@ -267,7 +308,7 @@ export default function HomePage() {
 
       {/* Phone: contact stays one tap away once the hero has scrolled off */}
       <AnimatePresence>
-        {pastHero && (
+        {pastHero && !menuOpen && (
           <motion.div
             dir={dir}
             initial={{ y: "100%" }}
