@@ -1,18 +1,14 @@
 import type { NextConfig } from "next";
 
-const isGithubPages = process.env.GITHUB_PAGES === "true";
+// Served from the root of a custom domain; set NEXT_PUBLIC_BASE_PATH only for a sub-path host.
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 const nextConfig: NextConfig = {
   output: "export",
   images: {
     unoptimized: true,
   },
-  ...(isGithubPages
-    ? {
-        assetPrefix: "/portfolio/",
-        basePath: "/portfolio",
-      }
-    : {}),
+  ...(basePath ? { assetPrefix: `${basePath}/`, basePath } : {}),
 };
 
 export default nextConfig;

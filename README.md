@@ -2,7 +2,7 @@
 
 Personal portfolio website for Omar Tarboush, AI Engineer & Mobile Developer.
 
-## Live Site [omartarboush/portfolio](https://omartarboush.github.io/portfolio/)
+## Live Site [omar.tarboush.c-hive.com](https://omar.tarboush.c-hive.com/)
 
 ## About
 
