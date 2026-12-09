@@ -26,6 +26,7 @@ export default function HomePage() {
   const [locale, setLocale] = useState<Locale>("en");
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [wipe, setWipe] = useState(0);
+  const [wipeTo, setWipeTo] = useState<Locale>("ar");
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
   const [scrolled, setScrolled] = useState(false);
@@ -110,10 +111,11 @@ export default function HomePage() {
       setLocale(next);
       return;
     }
+    setWipeTo(next);
     setWipe((n) => n + 1);
-    // Swap while the wipe covers the page.
-    window.setTimeout(() => setLocale(next), 280);
-    window.setTimeout(() => setWipe(0), 600);
+    // Swap while the curtain covers the page, behind its label.
+    window.setTimeout(() => setLocale(next), 520);
+    window.setTimeout(() => setWipe(0), 1150);
   };
 
   return (
@@ -124,7 +126,13 @@ export default function HomePage() {
       >
         {text.skip}
       </a>
-      {wipe > 0 && <div key={wipe} aria-hidden className="lang-wipe" />}
+      {wipe > 0 && (
+        <div key={wipe} className={`lang-wipe ${wipeTo === "en" ? "lang-wipe-rtl" : ""}`} role="status">
+          <span className="lang-wipe-label" dir={wipeTo === "ar" ? "rtl" : "ltr"} lang={wipeTo}>
+            {wipeTo === "ar" ? "التحويل إلى العربية" : "Switching to English"}
+          </span>
+        </div>
+      )}
       <TapCursor />
 
       <header

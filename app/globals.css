@@ -263,36 +263,66 @@ button {
   position: fixed;
   inset: 0;
   z-index: 100;
+  display: grid;
+  place-items: center;
   pointer-events: none;
   background: var(--ink);
-  animation: wipe 560ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  color: var(--bench);
+  animation: wipe 1150ms cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+/* Arabic → English starts from the right edge, as Arabic reads. */
+.lang-wipe-rtl {
+  animation-name: wipe-rtl;
+}
+
+.lang-wipe-label {
+  font-size: clamp(1.5rem, 3.2vw, 2.5rem);
+  font-weight: 500;
+  animation: wipe-label 1150ms ease both;
 }
 
 @keyframes wipe {
   0% {
     clip-path: inset(0 100% 0 0);
   }
-  50% {
+  32%,
+  68% {
     clip-path: inset(0 0 0 0);
   }
   100% {
     clip-path: inset(0 0 0 100%);
   }
-}
-
-[dir="rtl"] .lang-wipe {
-  animation-name: wipe-rtl;
 }
 
 @keyframes wipe-rtl {
   0% {
     clip-path: inset(0 0 0 100%);
   }
-  50% {
+  32%,
+  68% {
     clip-path: inset(0 0 0 0);
   }
   100% {
     clip-path: inset(0 100% 0 0);
+  }
+}
+
+@keyframes wipe-label {
+  0%,
+  22% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  38%,
+  66% {
+    opacity: 1;
+    transform: none;
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: translateY(-6px);
   }
 }
 
