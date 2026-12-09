@@ -8,8 +8,8 @@ from docx.shared import Inches, Pt, RGBColor
 
 
 OUTPUT = "public/Omar_Tarboush_CV.docx"
-PORTFOLIO_URL = "https://omartarboosh.c-hive.com/"
-PORTFOLIO_LABEL = "omartarboosh.c-hive.com"
+PORTFOLIO_URL = "https://omartarboush.github.io/portfolio/"
+PORTFOLIO_LABEL = "omartarboush.github.io/portfolio"
 LINKEDIN_URL = "https://sy.linkedin.com/in/omar-tarboush"
 LINKEDIN_LABEL = "Omar Tarboush"
 
@@ -204,10 +204,10 @@ def build():
 
     add_section_heading(doc, "Core Skills")
     skill_rows = [
-        ("Mobile", "Flutter, Dart, GetX, Riverpod, BLoC, Dio, Drift, SQLCipher, offline-first sync, WebRTC, Patrol, Mockito, widget and integration tests"),
+        ("Mobile", "Flutter, Dart, GetX, Riverpod, BLoC, Dio, Drift, SQLCipher, offline-first sync, WebRTC, Zoom Video SDK, Patrol test automation, Mockito, widget and integration tests"),
         ("Backend/Data", "NestJS, Prisma, PostgreSQL, ASP.NET Core, Supabase (RLS), Firebase Auth/Firestore/Messaging, SQL, stored procedures, Docker"),
         ("Web", "Next.js, TypeScript, React, Tailwind CSS, next-intl (Arabic/English, RTL), SEO, admin dashboards"),
-        ("Integrations", "REST, GraphQL, Google Maps, deep links, push notifications, WhatsApp Cloud API, Meta APIs, MCP/OAuth 2.1 AI connectors"),
+        ("Integrations", "REST, GraphQL, Google Maps and Places, Zoom Video SDK, deep links, push notifications, QR scanning, IMAP, WhatsApp Cloud API, Meta, Telegram and YouTube APIs, MCP/OAuth 2.1 AI connectors, AI assistant with model fallback"),
         ("Security/Delivery", "PIN and biometric access, role-based access, encryption, OTP auth, CI gates, code review, Git, GitHub, GitLab, App Store and Play releases"),
     ]
     for label, value in skill_rows:
@@ -279,7 +279,7 @@ def build():
         doc,
         "Returnly Hotel",
         "Hotel Lost & Found App",
-        "Bilingual app for hotel staff to report lost, found, and damaged items with photos, and for managers to track every item from a live dashboard. OTP login, staff and room management, notifications, light/dark themes, full RTL.",
+        "Bilingual app for hotel staff to report lost, found, and damaged items with photos, and for managers to track every item from a live dashboard. OTP login, staff and room management, notifications, light/dark themes, full RTL, automated app tests.",
         "Flutter, GetX, Dio, GetStorage",
         "Play Store, App Store",
     )
@@ -287,8 +287,8 @@ def build():
         doc,
         "MedMeets",
         "Healthcare Meetings App",
-        "Two-role healthcare platform for providers and partners: clinic discovery, availability calendar, video or onsite booking with coupons, QR check-in, and WebRTC video calls with screen sharing.",
-        "Flutter, GetX, Dio, WebRTC, Firebase Messaging",
+        "Two-role healthcare platform for providers and partners: clinic discovery, availability calendar, video or onsite booking with coupons, QR check-in, and video calls with WebRTC and Zoom Video SDK, including screen sharing. Covered by automated app tests.",
+        "Flutter, GetX, Dio, WebRTC, Zoom Video SDK, Firebase Messaging",
         "Android, iOS",
         links_label="Platforms",
     )
@@ -364,7 +364,7 @@ def build():
         doc,
         "Farahna",
         "Digital Invitations Platform",
-        "Arabic interactive invitations platform: hosts pick an animated template, send it over WhatsApp, and track replies, attendance, and seating. Next.js 16 with Supabase (PostgreSQL, row-level security, storage).",
+        "Arabic interactive invitations platform: hosts pick an animated template, send it over WhatsApp, and track replies, attendance, and seating, with QR check-in. Next.js 16 with Supabase (PostgreSQL, row-level security, storage).",
         "Next.js, TypeScript, Supabase, WhatsApp Cloud API",
         "farah-na.com",
         links_label="Web",
@@ -373,8 +373,8 @@ def build():
         doc,
         "Zakio",
         "Social Media Workspace",
-        "Built with a partner: a workspace for agencies to publish, schedule, answer comments and messages, run keyword auto-replies, and send WhatsApp campaigns across Facebook, Instagram, WhatsApp, Telegram, and YouTube. Added an MCP connector with OAuth 2.1 for Claude and ChatGPT.",
-        "Next.js, ASP.NET Core, Meta APIs, MCP",
+        "Built with a partner: a workspace for agencies to publish, schedule, answer comments and messages, run keyword auto-replies, and send WhatsApp campaigns across Facebook, Instagram, WhatsApp, Telegram, and YouTube. Added an MCP connector with OAuth 2.1 for Claude and ChatGPT, and an in-app AI assistant that falls back to a backup model.",
+        "Next.js, ASP.NET Core, Meta, Telegram and YouTube APIs, MCP",
         "social-zakio.com",
         links_label="Web",
     )
